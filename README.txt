@@ -1,4 +1,4 @@
-МОЁ ЗДОРОВЬЕ 4.0 — установка
+МОЁ ЗДОРОВЬЕ 4.1 — установка
 1. Создай бесплатный публичный репозиторий на github.com (например my-health).
 2. Загрузи в корень файлы index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
 3. Settings → Pages → Deploy from a branch → main → / (root) → Save.

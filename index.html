@@ -41,6 +41,7 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 #bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,560px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--nav);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:7px 8px calc(8px + env(safe-area-inset-bottom));z-index:10}#bottom button{border:0;background:none;color:var(--muted);font-size:11px;padding:3px 0;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:500;min-height:48px}#bottom button.active{color:var(--blue)}#bottom svg{width:25px;height:25px}#bottom button.active[data-tab=dashboard] svg{fill:currentColor}
 .sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,560px);max-width:100%;max-height:90dvh;border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:0;background:var(--bg);color:var(--text);box-shadow:0 -5px 40px #0002;overflow:auto}.sheet::backdrop{background:#0006;backdrop-filter:blur(3px)}.sheet:before{content:"";display:block;width:36px;height:5px;background:var(--muted);opacity:.4;border-radius:5px;margin:9px auto 0}.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}.sheet-head h2{font-size:18px;margin:0}.close{border:0;border-radius:50%;background:var(--track);color:var(--muted);font-size:25px;line-height:1;padding:4px;min-height:36px;width:36px;flex:none}.sheet-content{padding:6px 18px calc(24px + env(safe-area-inset-bottom))}.sheet-content .group{margin-top:14px}.sheet-content>label:first-child{margin-top:12px}.sheet-content details{background:var(--panel);padding:14px;border-radius:14px}.product-preview{margin-top:12px;font-size:13px;color:var(--muted)}.product-preview strong{color:var(--text)}
 #scanPanel{position:fixed;inset:0;z-index:100;background:var(--bg);padding:max(12px,env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));overflow:auto}#scanPanel>div{max-width:520px;margin:auto}#scanPanel .sheet-head{padding:8px 0 20px;border:0}#scanView{position:relative;background:#151517;border-radius:20px;overflow:hidden;aspect-ratio:4/3;margin-top:12px}#scanVideo{width:100%;height:100%;object-fit:cover}#scanFrame{position:absolute;inset:28% 10%;border:3px solid #30d158;border-radius:14px;pointer-events:none}#scanFrame:after{content:"";position:absolute;top:50%;left:5%;right:5%;border-top:1px solid #ff453a}
+.recommendation{background:var(--panel);border-radius:18px;padding:18px;margin:10px 0;border-left:4px solid var(--blue);box-shadow:var(--shadow)}.recommendation.warning{border-left-color:var(--orange)}.recommendation.urgent{border-left-color:var(--red)}.recommendation h3{font-size:17px;margin:0 0 8px;color:var(--text)}.recommendation p{margin:8px 0;font-size:14px}.recommendation .recommendation-reason{color:var(--text);font-size:13px}.recommendation-action{font-size:14px;background:var(--field);border:0;margin-top:4px;min-height:44px;padding:10px 12px}.recommendation-about p{font-size:13px}#recommendationsDate{margin-top:-5px}
 #loading{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);font-size:16px;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:360px){main{padding-left:14px;padding-right:14px}header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.metric-card{gap:9px;padding:13px 11px}.mini-chart{width:43px}.mini-chart svg{width:43px}.nutrow{gap:16px}.ring{width:105px;height:105px}.ring>div{width:87px;height:87px}.nutrow h2{font-size:21px}.card,.chartbox{padding:15px}.macros{gap:10px}.menu-row{gap:9px}.menu-row b{font-size:14px}.three{gap:0 8px}}
 @media(prefers-reduced-motion:no-preference){button,[role=button]{transition:filter .12s}.sheet[open]{animation:sheet-in .18s ease-out}@keyframes sheet-in{from{transform:translateY(25px);opacity:.5}to{transform:translateY(0);opacity:1}}}
@@ -77,6 +78,10 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <span class="metric-icon blue" data-icon="moon"></span><div class="metric-body"><div class="metric-title">Сон</div><strong class="metric-number" id="dashSleep">—</strong></div><div id="sleepSpark" class="mini-chart blue" aria-hidden="true"></div><span class="chevron" aria-hidden="true">›</span>
 </div>
 <button class="primary" onclick="tab('food');openSheet('addSheet')">＋ Добавить приём пищи</button>
+<h2>Рекомендации на день</h2>
+<p id="recommendationsDate" class="footnote"></p>
+<div id="recommendationsList"></div>
+<details class="card recommendation-about"><summary>Как формируются советы</summary><p>Советы учитывают записи за выбранный день и предыдущие дни. Неполный дневник ограничивает выводы. Советы не оценивают состояние здоровья и не заменяют врача или индивидуальный план реабилитации.</p><p>Правила работают на устройстве; дневник никуда не отправляется.</p><p>При сильной боли, невозможности опереться на ногу, выраженном отёке или горячем красном колене с температурой нужна срочная медицинская помощь.</p><p>Источники общих ориентиров: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC — сон</a>, <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">NHS — симптомы колена</a>. Сравнение шагов с дневником — ориентир приложения, а не медицинский порог.</p></details>
 <p id="advice" class="footnote"></p><p id="dailyTip" class="footnote"></p>
 </section>
 <section id="food" hidden aria-label="Питание">
@@ -122,7 +127,7 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <details class="card"><summary>Импорт Apple Health</summary><p>Выбери export.xml из распакованного ZIP.</p><input accept=".xml,text/xml" id="xml" type="file"><label for="source">Источник шагов</label><select id="source"><option value="">Выберите после загрузки</option></select><button id="import">Импортировать выбранный источник</button><details><summary>Быстрый импорт через «Команды»</summary><p>Создай команду, которая получает шаги за сегодня из «Здоровья», формирует JSON с полями date (ГГГГ-ММ-ДД), steps и сохраняет его в «Файлы». Выбери этот файл здесь.</p><input accept=".json,application/json" id="stepFile" type="file"></details><p id="importStatus" role="status">Шаги не увеличивают автоматически норму калорий. Можно ввести их вручную из приложения «Здоровье».</p></details>
 </section>
 <section id="profile" hidden aria-label="Профиль">
-<div class="card profile-card"><span class="brand-heart" aria-hidden="true">♥</span><h2>Моё здоровье</h2><p>Питание · Тренировки · Прогресс</p><small>Версия 4.0</small></div>
+<div class="card profile-card"><span class="brand-heart" aria-hidden="true">♥</span><h2>Моё здоровье</h2><p>Питание · Тренировки · Прогресс</p><small>Версия 4.1</small></div>
 <div class="card"><h3>Настройки</h3><label for="theme">Оформление</label><select id="theme"><option value="auto">Как в системе</option><option value="light">Светлое</option><option value="dark">Тёмное</option></select><label for="goal">Цель, ккал / сутки</label><input id="goal" max="4000" min="1500" type="number" value="2650"><p>Вес и замеры записываются в «Обзоре». Рекомендации не заменяют врача.</p></div>
 <div class="card"><h3>Данные и резервная копия</h3><p>Дневник и фото хранятся на этом устройстве. Сохраняй резервную копию, чтобы восстановить их при очистке браузера.</p><p id="storage" role="status"></p><p id="backupHint"></p><button class="primary" id="backup">Скачать резервную копию</button><label for="restore">Восстановить JSON</label><input accept=".json" id="restore" type="file"><button id="report">Экспорт отчёта для ChatGPT</button></div>
 <div class="card"><h3>На экране «Домой»</h3><p>Открой приложение в Safari → Поделиться → На экран «Домой».</p><p>При обновлении открывай прежний адрес: данные остаются в том же браузере.</p></div>
@@ -262,6 +267,84 @@ chartBars('calChart','cal','Калории','flame','orange');chartBars('stepCha
 };
 const applyTheme=theme;theme=function(){applyTheme();document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();render()};$('theme').onchange=theme;window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>theme());
 tab('dashboard');theme();
+
+</script>
+<script>
+// Recommendation rules: derived locally from existing diary fields; no writes or health score.
+function buildDayRecommendations(state,date) {
+  const days=state.days||{}, day=days[date]||{}, cards=[];
+  const valid=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
+  const dateAt=(offset)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+  const painKnown=valid(day.pain,0,10), sleepKnown=valid(day.sleep,0,24), stepsKnown=valid(day.steps,0,Infinity);
+  const kneeKnown=painKnown||typeof day.swelling==='boolean'||typeof day.unstable==='boolean';
+  const symptoms=d=>!!d&&(d.unstable===true||d.swelling===true||valid(d.pain,0,10)&&d.pain>0);
+  const kneeSymptoms=symptoms(day);
+  const foodKnown=Array.isArray(day.foods)&&day.foods.length>0;
+  const trained=d=>!!d&&(d.done===true||(d.lifts?.length||0)>0||(d.walks?.length||0)>0);
+  const add=(id,tone,title,reason,text,target)=>cards.push({id,tone,title,reason,text,target});
+  const number=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
+  const prior=Array.from({length:7},(_,i)=>({date:dateAt(-i-1),day:days[dateAt(-i-1)]}));
+  const recentKnee=prior.find(x=>symptoms(x.day));
+  if(day.unstable===true) {
+    add('knee','urgent','Колену нужна очная оценка','Отмечено подкашивание или нестабильность.','Не продолжай провоцирующую нагрузку. Обратись за срочной медицинской оценкой, особенно если колено подкашивается при опоре.','pain');
+  } else if(kneeSymptoms) {
+    const reasons=[painKnown&&day.pain>0?'Боль: '+number(day.pain)+' из 10':null,day.swelling===true?'отёк':null].filter(Boolean);
+    add('knee','warning','Сначала позаботься о колене',reasons.join(' · ')+'.','Не повышай нагрузку и прекрати упражнения, вызывающие симптомы. При повторении или сохранении боли и отёка обратись к специалисту.','pain');
+  } else if(recentKnee) {
+    add('recent-knee','warning','Учти недавние симптомы','Симптомы колена записаны '+recentKnee.date+'.','Даже если сейчас лучше, не повышай нагрузку без согласованного плана реабилитации. Повторные симптомы обсуди со специалистом.','pain');
+  }
+  const sleepWeek=Array.from({length:7},(_,i)=>days[dateAt(-i)]?.sleep).filter(v=>valid(v,0,24));
+  if(sleepKnown&&day.sleep<7) {
+    const frequent=sleepWeek.length>=4&&sleepWeek.reduce((a,b)=>a+b,0)/sleepWeek.length<7;
+    add('sleep','warning',frequent?'Сну стоит уделить больше внимания':'Сделай сон приоритетом','Записано сна: '+number(day.sleep)+' ч.'+(frequent?' В среднем по '+sleepWeek.length+' записям за 7 дней — '+number(sleepWeek.reduce((a,b)=>a+b,0)/sleepWeek.length)+' ч.':''),'Общий ориентир для взрослых — не менее 7 часов. Постарайся ложиться и вставать в одно время; при регулярных проблемах со сном обратись к врачу.','sleep');
+  } else if(sleepKnown) {
+    add('sleep','info','Поддерживай режим сна','Записано сна: '+number(day.sleep)+' ч.','Сохрани привычное время сна и подъёма. Продолжительность сама по себе не показывает качество сна: учитывай сонливость и самочувствие.','sleep');
+  }
+  const stepHistory=prior.map(x=>x.day?.steps).filter(v=>valid(v,0,Infinity)).sort((a,b)=>a-b);
+  const median=stepHistory.length?stepHistory.length%2?stepHistory[(stepHistory.length-1)/2]:(stepHistory[stepHistory.length/2-1]+stepHistory[stepHistory.length/2])/2:null;
+  if(stepsKnown&&stepHistory.length>=3&&median>0&&day.steps>median*1.5) {
+    add('activity','info','Шагов заметно больше обычного',number(day.steps)+' шагов; медиана предыдущих записей за 7 дней — '+number(median)+'.','Это сравнение с твоим дневником. Не добавляй нагрузку ради рекорда; отметь, как колено отреагировало на день.','pain');
+  } else if(trained(day)) {
+    add('recovery','info','Оставь время на восстановление','За выбранный день уже записана тренировка или ходьба.','Не добавляй тренировку ради отметки. Запланируй сон и регулярное питание; следующую нагрузку выбирай по самочувствию и плану реабилитации.','training');
+  } else if(trained(days[dateAt(-1)])) {
+    add('recovery','info','Проверь самочувствие после нагрузки','Активность записана за предыдущий день.','Перед следующей тренировкой оцени сон и симптомы колена. Не повышай нагрузку, если восстановиться ещё не удалось.','pain');
+  } else if(stepsKnown&&kneeKnown&&!kneeSymptoms&&!recentKnee) {
+    add('activity','info','Ориентируйся на переносимость нагрузки','Записано шагов: '+number(day.steps)+'.','Не нужно добирать универсальную норму шагов. Следуй согласованному плану, делай перерывы и прекращай движение, вызывающее боль.','training');
+  }
+  const weights=Array.from({length:14},(_,i)=>({i,value:days[dateAt(-i)]?.weight})).filter(x=>valid(x.value,1,Infinity));
+  const current=weights.filter(x=>x.i<7),previous=weights.filter(x=>x.i>=7);
+  if(current.length>=4&&previous.length>=4) {
+    const avg=xs=>xs.reduce((s,x)=>s+x.value,0)/xs.length,delta=avg(current)-avg(previous);
+    add('weight','info','Смотри на средний вес','Средний вес последних 7 дней с записями — '+number(avg(current))+' кг; изменение к предыдущим 7 дням: '+(delta>0?'+':'')+number(delta)+' кг.','Сравнивай замеры в похожих условиях. Не меняй рацион по одному взвешиванию; ориентируйся на устойчивую динамику.','weight');
+  }
+  const missing=[];
+  if(!sleepKnown)missing.push({name:'сон',target:'sleep'});
+  if(!kneeKnown)missing.push({name:'состояние колена',target:'pain'});
+  if(!stepsKnown)missing.push({name:'шаги',target:'steps'});
+  if(!foodKnown)missing.push({name:'питание',target:'food'});
+  if(missing.length) {
+    add('missing','info',cards.length?'Дополни картину дня':'Начни с записей за день','Не записаны: '+missing.map(x=>x.name).join(', ')+'.','Без этих записей советы будут неполными. Отсутствие отметки не означает, что симптомов нет или еды было недостаточно.',missing[0].target);
+  }
+  return cards;
+}
+// Recommendation rendering. Text is inserted as textContent, never interpreted as HTML.
+function renderRecommendations() {
+  const box=$('recommendationsList'),cards=buildDayRecommendations(state,$('date').value);
+  box.replaceChildren();
+  $('recommendationsDate').textContent=new Date($('date').value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' · по записям дневника';
+  for(const card of cards) {
+    const article=el('article','');article.className='recommendation '+card.tone;
+    const heading=el('h3',card.title),reason=el('p',card.reason),text=el('p',card.text),action=el('button',({sleep:'Записать сон',pain:'Записать самочувствие',steps:'Записать шаги',weight:'Посмотреть вес',food:'Открыть питание',training:'Открыть спорт'})[card.target]);
+    reason.className='recommendation-reason';action.className='recommendation-action';
+    action.onclick=()=>{if(card.target==='food')tab('food');else if(card.target==='training')tab('training');else openMetric(card.target)};
+    article.append(heading,reason,text,action);box.append(article);
+  }
+  // A partial food diary is not evidence of a nutritional deficit.
+  const hasFood=day().foods.length>0;$('advice').hidden=!hasFood;$('dailyTip').hidden=!hasFood;
+}
+const renderBeforeRecommendations=render;
+render=function(){renderBeforeRecommendations();renderRecommendations()};
+renderRecommendations();
 
 </script>
 </body></html>
