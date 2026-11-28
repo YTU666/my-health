@@ -45,6 +45,8 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 #loading{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);font-size:16px;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:360px){main{padding-left:14px;padding-right:14px}header{margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px}.metric-card{gap:9px;padding:13px 11px}.mini-chart{width:43px}.mini-chart svg{width:43px}.nutrow{gap:16px}.ring{width:105px;height:105px}.ring>div{width:87px;height:87px}.nutrow h2{font-size:21px}.card,.chartbox{padding:15px}.macros{gap:10px}.menu-row{gap:9px}.menu-row b{font-size:14px}.three{gap:0 8px}}
 @media(prefers-reduced-motion:no-preference){button,[role=button]{transition:filter .12s}.sheet[open]{animation:sheet-in .18s ease-out}@keyframes sheet-in{from{transform:translateY(25px);opacity:.5}to{transform:translateY(0);opacity:1}}}
+
+.setup-sheet{max-height:94dvh}.setup-sheet .sheet-head{position:sticky;top:0;background:var(--bg);z-index:1}.setup-sheet h2{margin-top:5px}.setup-sheet .sheet-content>p:first-child{margin-top:14px}.setup-options{border:0;padding:0;margin:15px 0}.setup-options legend{font-size:16px;font-weight:650;margin-bottom:10px}.setup-options label{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid transparent;border-radius:14px;padding:14px;margin:9px 0;color:var(--text);cursor:pointer}.setup-options label:has(input:checked){border-color:var(--blue)}.setup-options input[type=radio]{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--blue);padding:0}.setup-options b{display:block;font-size:16px}.setup-options small{display:block;margin-top:3px}.setup-tracking{padding:6px 14px;background:var(--panel);border-radius:14px}.setup-tracking .check{margin:7px 0;padding:5px 0}.check input[type=checkbox]{flex:none;accent-color:var(--blue)}.setup-footer{padding-bottom:8px}.setup-footer .primary{width:auto;margin:0}.setup-sheet details{background:var(--panel);padding:13px;border-radius:13px}#setupError:empty{display:none}#personalProfileSummary{color:var(--text)}#editProfile{width:100%}#quickNutritionError{font-size:13px;color:var(--red)}
 </style>
 </head>
 <body data-page="dashboard">
@@ -73,15 +75,15 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <div class="metric-card" role="button" tabindex="0" onclick="openMetric('pain')" aria-label="Колени: записать самочувствие">
 <span class="metric-icon green" data-icon="shield"></span><div class="metric-body"><div class="metric-title">Колени</div><div id="kneeDash" class="metric-detail">Нет отметки</div></div><span class="chevron" aria-hidden="true">›</span>
 </div>
-<h2>Восстановление</h2>
+<h2 id="recoveryHeading">Восстановление</h2>
 <div class="metric-card" role="button" tabindex="0" onclick="openMetric('sleep')" aria-label="Сон: записать продолжительность">
 <span class="metric-icon blue" data-icon="moon"></span><div class="metric-body"><div class="metric-title">Сон</div><strong class="metric-number" id="dashSleep">—</strong></div><div id="sleepSpark" class="mini-chart blue" aria-hidden="true"></div><span class="chevron" aria-hidden="true">›</span>
 </div>
-<button class="primary" onclick="tab('food');openSheet('addSheet')">＋ Добавить приём пищи</button>
+<button id="dashboardAddFood" class="primary" onclick="tab('food');openSheet('addSheet')">＋ Добавить приём пищи</button>
 <h2>Рекомендации на день</h2>
 <p id="recommendationsDate" class="footnote"></p>
 <div id="recommendationsList"></div>
-<details class="card recommendation-about"><summary>Как формируются советы</summary><p>Советы учитывают записи за выбранный день и предыдущие дни. Неполный дневник ограничивает выводы. Советы не оценивают состояние здоровья и не заменяют врача или индивидуальный план реабилитации.</p><p>Правила работают на устройстве; дневник никуда не отправляется.</p><p>При сильной боли, невозможности опереться на ногу, выраженном отёке или горячем красном колене с температурой нужна срочная медицинская помощь.</p><p>Источники общих ориентиров: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC — сон</a>, <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">NHS — симптомы колена</a>. Сравнение шагов с дневником — ориентир приложения, а не медицинский порог.</p></details>
+<details class="card recommendation-about"><summary>Как формируются советы</summary><p>Советы учитывают записи за выбранный день и предыдущие дни. Неполный дневник ограничивает выводы. Советы не оценивают состояние здоровья и не заменяют врача или индивидуальный план реабилитации.</p><p>Правила работают на устройстве; дневник никуда не отправляется.</p><p data-knee-info>При сильной боли, невозможности опереться на ногу, выраженном отёке или горячем красном колене с температурой нужна срочная медицинская помощь.</p><p>Источники общих ориентиров: <a href="https://www.cdc.gov/sleep/about/index.html" target="_blank" rel="noopener">CDC — сон</a>, <a href="https://www.nhs.uk/symptoms/knee-pain/" target="_blank" rel="noopener">NHS — симптомы колена</a>. Сравнение шагов с дневником — ориентир приложения, а не медицинский порог.</p></details>
 <p id="advice" class="footnote"></p><p id="dailyTip" class="footnote"></p>
 </section>
 <section id="food" hidden aria-label="Питание">
@@ -95,22 +97,23 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <div class="card sport-totals"><div><span class="metric-icon orange" data-icon="flame"></span><strong id="sportRecords">0</strong><small>силовых записей</small></div><div><span class="metric-icon blue" data-icon="clock"></span><strong id="sportMinutes">0 мин</strong><small>ходьба</small></div><div><span class="metric-icon green" data-icon="steps"></span><strong id="sportSteps">—</strong><small>шагов</small></div></div>
 <h2>Тренировки</h2>
 <details class="card training-panel" id="homeTraining"><summary class="menu-row"><span class="metric-icon blue" data-icon="dumbbell"></span><span><b>Домашняя тренировка</b><small>Спина и руки · упражнения и дневник</small></span></summary>
-<p class="warn">Повторные повреждения крестообразных и боковых связок требуют осмотра ортопеда и индивидуальной реабилитации. До допуска не тренируй колени с нагрузкой; при боли, отёке или нестабильности прекращай упражнение.</p>
+<p class="warn" data-restricted>При ограничениях нагрузки следуй индивидуальному плану специалиста. При боли, отёке или нестабильности прекращай провоцирующее упражнение.</p>
+<p>Это примеры упражнений на верх тела. Выбирай подходящие твоей подготовке; записи можно вести для любых упражнений.</p>
 <label for="gear">Инвентарь</label><select id="gear"><option value="bottle">Бутылки / лёгкие гантели</option><option value="band">Резиновая лента</option><option value="none">Без инвентаря</option></select>
-<p>После допуска врача: 2–3 непоследовательных дня в неделю, лёгкая нагрузка, без отказа. Начни с 1–2 подходов по 10–15 повторений.</p>
+<p data-restricted>Частоту и объём нагрузки согласуй со специалистом. Примеры ниже не заменяют план реабилитации.</p>
 <div id="exercises"></div><button class="primary" id="done">Отметить тренировку</button>
-<p><a id="search" rel="noopener" target="_blank">Техника упражнений в открытых источниках</a></p><p><a href="https://www.nice.org.uk/guidance/ng211/chapter/Recommendations" rel="noopener" target="_blank">NICE: рекомендации по реабилитации</a></p>
+<p><a id="search" rel="noopener" target="_blank">Техника упражнений в открытых источниках</a></p><p data-restricted><a href="https://www.nice.org.uk/guidance/ng211/chapter/Recommendations" rel="noopener" target="_blank">NICE: рекомендации по реабилитации</a></p>
 <h3>Дневник силовых</h3><label for="liftName">Упражнение</label><input id="liftName" placeholder="Сгибание рук сидя">
 <div class="tiles three"><div><label for="sets">Подходы</label><input id="sets" min="1" type="number" value="2"></div><div><label for="reps">Повторения</label><input id="reps" min="1" type="number" value="10"></div><div><label for="load">Вес, кг</label><input id="load" min="0" step="0.5" type="number" value="0"></div></div>
 <div class="row"><button id="timer">Отдых 60 сек</button><span aria-live="polite" id="timerText"></span></div><button class="primary" id="addLift">Записать</button><div id="lifts"></div>
 </details>
 <details class="card training-panel" id="treadmill"><summary class="menu-row"><span class="metric-icon green" data-icon="steps"></span><span><b>Беговая дорожка</b><small>Ходьба · время, скорость и расстояние</small></span></summary>
-<p class="warn">Только после допуска врача; начинай с ровной поверхности. Не используй самодельный наклон без разрешения производителя.</p>
+<p data-restricted class="warn">При ограничениях нагрузки используй дорожку только в рамках согласованного плана.</p><p>Выбирай комфортную скорость. Не используй самодельный наклон без разрешения производителя.</p>
 <div class="tiles three"><div><label for="minutes">Минуты</label><input id="minutes" min="1" type="number" value="10"></div><div><label for="speed">Скорость, км/ч</label><input id="speed" max="10" min="0.1" step="0.1" type="number" value="2.5"></div><div><label for="incline">Наклон, °</label><input id="incline" max="15" min="0" step="0.5" type="number" value="0"></div></div><button class="primary" id="addWalk">Записать ходьбу</button><div id="walks"></div>
 </details>
 <h2>Неделя активности</h2><div class="card"><div id="trainingWeek" class="week"></div><small>Отмеченные тренировки за последние 7 дней</small></div>
-<h2>Здоровье и восстановление</h2>
-<div class="group"><button class="menu-row" onclick="openMetric('pain')"><span class="metric-icon purple" data-icon="shield"></span><span><b>Контроль коленей</b><small id="trainingKnee">Самочувствие и симптомы</small></span><span class="chevron">›</span></button><button class="menu-row" onclick="openMetric('sleep')"><span class="metric-icon purple" data-icon="moon"></span><span><b>Восстановление</b><small>Сон и самочувствие</small></span><span class="chevron">›</span></button></div>
+<h2 id="trainingRecoveryHeading">Здоровье и восстановление</h2>
+<div class="group"><button class="menu-row" onclick="openMetric('pain')"><span class="metric-icon purple" data-icon="shield"></span><span><b>Контроль коленей</b><small id="trainingKnee">Самочувствие и симптомы</small></span><span class="chevron">›</span></button><button id="trainingRecovery" class="menu-row" onclick="openMetric('sleep')"><span class="metric-icon purple" data-icon="moon"></span><span><b>Восстановление</b><small>Сон и самочувствие</small></span><span class="chevron">›</span></button></div>
 </section>
 <section id="history" hidden aria-label="Обзор">
 <div class="seg" id="period" aria-label="Период графиков"><button data-n="7">Неделя</button><button data-n="30">Месяц</button><button data-n="365">Год</button></div>
@@ -123,17 +126,55 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <section id="activity" hidden aria-label="Записать показатели">
 <h2>Записать показатели</h2>
 <div class="card"><h3>Вес и активность</h3><div class="tiles"><div><label for="weight">Вес утром, кг</label><input id="weight" step="0.1" type="number"></div><div><label for="waist">Талия, см</label><input id="waist" step="0.1" type="number"></div><div><label for="steps">Шаги за день</label><input id="steps" min="0" type="number"></div><div><label for="floors">Этажи вверх</label><input id="floors" min="0" type="number"></div></div></div>
-<div class="card"><h3>Самочувствие и замеры</h3><div class="tiles"><div><label for="sleep">Сон, часов</label><input id="sleep" min="0" max="24" step="0.5" type="number"></div><div><label for="arm">Бицепс, см</label><input id="arm" min="0" step="0.1" type="number"></div><div><label for="chest">Грудь, см</label><input id="chest" min="0" step="0.1" type="number"></div><div><label for="shoulders">Плечи, см</label><input id="shoulders" min="0" step="0.1" type="number"></div></div><label for="pain">Боль в колене (0–10)</label><input id="pain" max="10" min="0" type="number"><label class="check"><input id="swelling" type="checkbox"> Отёк</label><label class="check"><input id="unstable" type="checkbox"> Подкашивание / нестабильность</label><p id="kneeStatus"></p></div>
+<div class="card"><h3>Самочувствие и замеры</h3><div class="tiles"><div><label for="sleep">Сон, часов</label><input id="sleep" min="0" max="24" step="0.5" type="number"></div><div><label for="arm">Бицепс, см</label><input id="arm" min="0" step="0.1" type="number"></div><div><label for="chest">Грудь, см</label><input id="chest" min="0" step="0.1" type="number"></div><div><label for="shoulders">Плечи, см</label><input id="shoulders" min="0" step="0.1" type="number"></div></div><div id="kneeFields"><label for="pain">Боль в колене (0–10)</label><input id="pain" max="10" min="0" type="number"><label class="check"><input id="swelling" type="checkbox"> Отёк</label><label class="check"><input id="unstable" type="checkbox"> Подкашивание / нестабильность</label><p id="kneeStatus"></p></div></div>
 <details class="card"><summary>Импорт Apple Health</summary><p>Выбери export.xml из распакованного ZIP.</p><input accept=".xml,text/xml" id="xml" type="file"><label for="source">Источник шагов</label><select id="source"><option value="">Выберите после загрузки</option></select><button id="import">Импортировать выбранный источник</button><details><summary>Быстрый импорт через «Команды»</summary><p>Создай команду, которая получает шаги за сегодня из «Здоровья», формирует JSON с полями date (ГГГГ-ММ-ДД), steps и сохраняет его в «Файлы». Выбери этот файл здесь.</p><input accept=".json,application/json" id="stepFile" type="file"></details><p id="importStatus" role="status">Шаги не увеличивают автоматически норму калорий. Можно ввести их вручную из приложения «Здоровье».</p></details>
 </section>
 <section id="profile" hidden aria-label="Профиль">
-<div class="card profile-card"><span class="brand-heart" aria-hidden="true">♥</span><h2>Моё здоровье</h2><p>Питание · Тренировки · Прогресс</p><small>Версия 4.1</small></div>
-<div class="card"><h3>Настройки</h3><label for="theme">Оформление</label><select id="theme"><option value="auto">Как в системе</option><option value="light">Светлое</option><option value="dark">Тёмное</option></select><label for="goal">Цель, ккал / сутки</label><input id="goal" max="4000" min="1500" type="number" value="2650"><p>Вес и замеры записываются в «Обзоре». Рекомендации не заменяют врача.</p></div>
+<div class="card profile-card"><span class="brand-heart" aria-hidden="true">♥</span><h2>Моё здоровье</h2><p>Питание · Тренировки · Прогресс</p><small>Версия 4.2</small></div>
+<div class="card"><h3>Личный профиль</h3><p id="personalProfileSummary"></p><button id="editProfile">Изменить цель и показатели</button></div>
+<div class="card"><h3>Настройки</h3><label for="theme">Оформление</label><select id="theme"><option value="auto">Как в системе</option><option value="light">Светлое</option><option value="dark">Тёмное</option></select><div id="quickNutrition"><label for="goal">Ориентир калорий, ккал / сутки</label><input id="goal" max="8000" min="1000" type="number"><label for="quickProtein">Ориентир белка, г / сутки</label><input id="quickProtein" min="1" max="500" type="number"><small>Пустое поле — без нормы белка.</small><p id="quickNutritionError" role="status"></p></div><p>Вес и замеры записываются в «Обзоре».</p></div>
 <div class="card"><h3>Данные и резервная копия</h3><p>Дневник и фото хранятся на этом устройстве. Сохраняй резервную копию, чтобы восстановить их при очистке браузера.</p><p id="storage" role="status"></p><p id="backupHint"></p><button class="primary" id="backup">Скачать резервную копию</button><label for="restore">Восстановить JSON</label><input accept=".json" id="restore" type="file"><button id="report">Экспорт отчёта для ChatGPT</button></div>
 <div class="card"><h3>На экране «Домой»</h3><p>Открой приложение в Safari → Поделиться → На экран «Домой».</p><p>При обновлении открывай прежний адрес: данные остаются в том же браузере.</p></div>
 </section>
 <nav id="bottom" aria-label="Основные разделы"><button data-tab="dashboard" onclick="tab('dashboard')"><span data-icon="heart"></span>Сводка</button><button data-tab="food" onclick="tab('food')"><span data-icon="food"></span>Питание</button><button data-tab="training" onclick="tab('training')"><span data-icon="dumbbell"></span>Спорт</button><button data-tab="history" onclick="tab('history')"><span data-icon="grid"></span>Обзор</button></nav>
 </main>
+<dialog id="setupDialog" class="sheet setup-sheet" aria-labelledby="setupTitle">
+<div class="sheet-head"><div><small id="setupStepLabel">Шаг 1 из 3</small><h2 id="setupTitle">Настроим твой дневник</h2></div><button id="setupCancel" class="close" aria-label="Закрыть настройку" hidden>×</button></div>
+<div class="sheet-content">
+<p id="setupWelcome">Выбери цель и то, что хочешь отслеживать. Все настройки можно изменить позже.</p>
+<div id="setupStep1">
+<fieldset class="setup-options"><legend>Твоя цель</legend>
+<label><input type="radio" name="setupGoal" value="lose"><span><b>Снизить вес</b><small>Двигаться к выбранному весу</small></span></label>
+<label><input type="radio" name="setupGoal" value="gain"><span><b>Набрать массу</b><small>Вес и питание под твою цель</small></span></label>
+<label><input type="radio" name="setupGoal" value="maintain"><span><b>Поддерживать вес</b><small>Наблюдать за привычным весом</small></span></label>
+<label><input type="radio" name="setupGoal" value="diary"><span><b>Просто дневник</b><small>Записи без норм и требований добрать</small></span></label>
+</fieldset>
+<div id="setupWeightFields"><label id="setupWeightLabel" for="setupWeight">Текущий вес, кг</label><input id="setupWeight" type="number" min="1" max="1000" step="0.1" inputmode="decimal"><div id="setupTargetWrap"><label for="setupTarget">Желаемый вес, кг</label><input id="setupTarget" type="number" min="1" max="1000" step="0.1" inputmode="decimal"></div></div>
+<label id="setupMuscleWrap" class="check"><input id="setupMuscle" type="checkbox"> Приоритет — мышцы</label>
+<p class="footnote">Срок достижения веса не требуется. Указанный вес сохраняется как начало цели; прошлые замеры остаются в дневнике. Изменение начального веса запускает отсчёт цели заново.</p>
+</div>
+<div id="setupStep2" hidden>
+<div id="setupDiaryNote" class="card" hidden><h3>Без норм и оценок</h3><p>Можно записывать еду и показатели. Приложение не будет требовать добрать калории или белок.</p></div>
+<div id="setupNutritionOptions">
+<label for="setupNutrition">Ориентиры питания</label><select id="setupNutrition"><option value="none">Без норм — только записи</option><option value="manual">Ввести самостоятельно</option><option value="auto">Получить предварительный расчёт</option></select>
+<div id="setupAutoFields" hidden><div class="tiles"><div><label for="setupAge">Возраст, лет</label><input id="setupAge" type="number" min="18" max="100"></div><div><label for="setupHeight">Рост, см</label><input id="setupHeight" type="number" min="120" max="230" step="0.1"></div></div>
+<label for="setupSex">Пол для формулы</label><select id="setupSex"><option value="">Выбрать</option><option value="female">Женский</option><option value="male">Мужской</option></select>
+<label for="setupActivity">Обычная активность</label><select id="setupActivity"><option value="">Выбрать</option><option value="low">В основном сижу, мало движения</option><option value="medium">Немного движения и умеренная активность</option><option value="high">Много движения в течение дня</option></select>
+<label class="check"><input id="setupEligible" type="checkbox"> Нет беременности, грудного вскармливания и назначенных врачом ограничений питания</label>
+<button id="setupCalculate" type="button">Рассчитать ориентир</button><p id="setupEstimate" role="status"></p>
+<details><summary>Как считается ориентир</summary><p>Формула Миффлина — Сан Жеора оценивает расход в покое. Для обычной активности используются приближённые коэффициенты 1,4 / 1,6 / 1,8. Для снижения или набора приложение предлагает поправку −10% / +10%; это исходная настройка, а не обещание темпа изменения веса.</p><p>Расчёт предназначен для взрослых и может заметно отличаться от реальной потребности. Его можно отредактировать. При выбранном приоритете мышц предлагается ориентир белка 1,6 г/кг для человека, занимающегося силовыми тренировками; в остальных случаях белок можно задать вручную.</p><p><a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener">Формула расхода энергии</a> · <a href="https://www.niddk.nih.gov/bwp" target="_blank" rel="noopener">NIDDK: активность и ограничения расчётов</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/28642676/" target="_blank" rel="noopener">Белок и тренировки</a></p></details>
+</div>
+<div id="setupManualFields" hidden><label for="setupCalories">Ориентир калорий, ккал / сутки</label><input id="setupCalories" type="number" min="1000" max="8000"><label for="setupProtein">Ориентир белка, г / сутки — необязательно</label><input id="setupProtein" type="number" min="1" max="500"><p class="footnote">Можно использовать собственные ориентиры или согласованные со специалистом. Пустое поле белка означает отсутствие нормы.</p></div>
+</div></div>
+<div id="setupStep3" hidden><h3>Что хочешь отслеживать?</h3><div class="setup-tracking">
+<label class="check"><input type="checkbox" data-setup-track="food"> Питание</label><label class="check"><input type="checkbox" data-setup-track="weight"> Вес</label><label class="check"><input type="checkbox" data-setup-track="training"> Тренировки</label><label class="check"><input type="checkbox" data-setup-track="steps"> Шаги и активность</label><label class="check"><input type="checkbox" data-setup-track="sleep"> Сон</label><label class="check"><input type="checkbox" data-setup-track="measurements"> Замеры и фото</label><label class="check"><input type="checkbox" data-setup-track="knee"> Состояние коленей</label></div>
+<label class="check"><input type="checkbox" id="setupRestrictions"> Есть ограничения нагрузки или план реабилитации</label>
+<p class="footnote">Отключённые показатели скрываются, их записи сохраняются. Для цели по весу отслеживание веса остаётся включённым.</p>
+<p class="footnote">Регистрация не нужна. Профиль и дневник хранятся в этом браузере на этом устройстве. По общей ссылке другие люди не увидят твои записи.</p>
+</div>
+<p id="setupError" class="red" role="alert"></p><div class="row setup-footer"><button id="setupBack" type="button">Назад</button><button id="setupNext" class="primary" type="button">Далее</button></div>
+</div></dialog>
+
 <dialog id="addSheet" class="sheet" aria-labelledby="addSheetTitle"><div class="sheet-head"><h2 id="addSheetTitle">Добавить продукт</h2><button class="close" onclick="closeSheet('addSheet')" aria-label="Закрыть">×</button></div><div class="sheet-content"><div class="group">
 <button class="menu-row" onclick="productSheet('search')"><span class="metric-icon blue" data-icon="search"></span><span><b>Поиск продукта</b><small>По названию</small></span><span class="chevron">›</span></button>
 <button class="menu-row" id="scanOpen"><span class="metric-icon purple" data-icon="barcode"></span><span><b>Сканировать штрихкод</b><small>Камера и база продуктов</small></span><span class="chevron">›</span></button>
@@ -151,12 +192,86 @@ details{margin:14px 0}summary{cursor:pointer;color:var(--blue);font-size:15px;fo
 <div id="scanPanel" hidden role="dialog" aria-modal="true" aria-label="Сканирование штрихкода"><div><div class="sheet-head"><h2>Сканировать продукт</h2><button id="scanClose" type="button">Закрыть</button></div><div id="scanView"><video id="scanVideo" muted playsinline autoplay></video><div id="scanFrame"></div></div><p id="scanMessage" role="status">Наведите камеру на штрихкод.</p><div class="row"><button id="scanStart" type="button">Камера</button><button id="scanTorch" type="button" hidden>Фонарик</button><button id="scanManual" type="button">Вручную</button></div><label for="scanPhoto">Распознать с фотографии</label><input type="file" accept="image/*" id="scanPhoto"><p class="footnote">Распознавание происходит на устройстве. Для загрузки библиотеки и поиска нового продукта нужен интернет.</p></div></div>
 <noscript>Для дневника нужно включить JavaScript в браузере.</noscript>
 <script>
+// Profile rules. Existing diary keys remain compatible; profile is an optional additive field.
+const PROFILE_GOALS={lose:'Снизить вес',gain:'Набрать массу',maintain:'Поддерживать вес',diary:'Просто дневник'};
+const TRACK_KEYS=['food','weight','training','steps','sleep','measurements','knee'];
+function profileNumber(value,min,max){return typeof value==='number'&&Number.isFinite(value)&&value>=min&&value<=max}
+function getUserProfile(state){const p=state?.profile;return p&&p.version===1&&p.completed===true&&Object.hasOwn(PROFILE_GOALS,p.goal)&&p.tracking&&TRACK_KEYS.every(k=>typeof p.tracking[k]==='boolean')&&validateProfileDraft(p).length===0?p:null}
+function profileTargets(state){const p=getUserProfile(state);if(!p||p.goal==='diary'||p.nutritionMode==='none')return {calories:null,protein:null};return {calories:profileNumber(p.calorieGoal,1000,8000)?p.calorieGoal:null,protein:profileNumber(p.proteinGoal,1,500)?p.proteinGoal:null}}
+function initialProfileDraft(state,now){const p=getUserProfile(state),weights=Object.keys(state.days||{}).filter(k=>k<=now&&profileNumber(state.days[k]?.weight,1,1000)).sort(),last=weights.at(-1),hasKnee=Object.values(state.days||{}).some(d=>Number.isFinite(d.pain)||d.swelling===true||d.unstable===true);return p?JSON.parse(JSON.stringify(p)): {version:1,goal:'',musclePriority:false,startWeight:last?state.days[last].weight:null,targetWeight:null,startDate:now,nutritionMode:'none',calorieGoal:profileNumber(state.goal,1000,8000)?state.goal:null,proteinGoal:null,age:null,height:null,sex:'',activity:'',autoEligible:false,tracking:{food:true,weight:true,training:true,steps:true,sleep:true,measurements:false,knee:hasKnee},restrictions:false}}
+function estimateNutrition(draft){
+  if(!['lose','gain','maintain'].includes(draft.goal))throw Error('Выбери цель для предварительного расчёта.');
+  if(!profileNumber(draft.age,18,100)||!Number.isInteger(draft.age))throw Error('Автоматический расчёт доступен взрослым: укажи возраст от 18 до 100 лет.');
+  if(!profileNumber(draft.height,120,230)||!profileNumber(draft.startWeight,30,300))throw Error('Для расчёта нужны рост 120–230 см и вес 30–300 кг. Для других значений используй свои ориентиры.');
+  if(!['female','male'].includes(draft.sex))throw Error('Выбери пол для формулы или используй ручной ввод.');
+  const factors={low:1.4,medium:1.6,high:1.8},factor=factors[draft.activity];
+  if(!factor)throw Error('Выбери обычный уровень активности.');
+  if(draft.autoEligible!==true)throw Error('При беременности, грудном вскармливании или назначенных ограничениях питания используй согласованные с врачом ориентиры.');
+  const bmi=draft.startWeight/(draft.height/100)**2;
+  if(bmi<18.5&&draft.goal==='lose')throw Error('При таком сочетании роста и веса приложение не рассчитывает снижение калорий. Обсуди цель со специалистом или выбери дневник без норм.');
+  const resting=10*draft.startWeight+6.25*draft.height-5*draft.age+(draft.sex==='male'?5:-161);
+  const maintenance=resting*factor,adjustment=draft.goal==='lose'?.9:draft.goal==='gain'?1.1:1;
+  const calories=Math.round(maintenance*adjustment/50)*50;
+  if(!profileNumber(calories,1500,6000))throw Error('Результат выходит за диапазон автоматического расчёта приложения. Используй индивидуальный ориентир специалиста или режим без норм.');
+  const protein=draft.goal==='gain'&&draft.musclePriority?Math.round(draft.startWeight*1.6):null;
+  return {calories,protein,maintenance:Math.round(maintenance/50)*50,method:'mifflin-st-jeor',adjustment};
+}
+function validateProfileDraft(p,stage='all'){
+  const errors=[];
+  if(stage==='all'||stage==='goal'){
+    if(!Object.hasOwn(PROFILE_GOALS,p.goal))errors.push('Выбери цель.');
+    if(p.goal!=='diary'&&!profileNumber(p.startWeight,1,1000))errors.push('Укажи текущий вес.');
+    if(['lose','gain'].includes(p.goal)){
+      if(!profileNumber(p.targetWeight,1,1000))errors.push('Укажи желаемый вес.');
+      else if(p.goal==='lose'&&p.targetWeight>=p.startWeight)errors.push('Для снижения желаемый вес должен быть меньше текущего.');
+      else if(p.goal==='gain'&&p.targetWeight<=p.startWeight)errors.push('Для набора желаемый вес должен быть больше текущего.');
+    }
+  }
+  if((stage==='all'||stage==='nutrition')&&p.goal!=='diary'){
+    if(!['none','manual','auto'].includes(p.nutritionMode))errors.push('Выбери способ задания ориентиров.');
+    if(p.nutritionMode!=='none'){
+      if(!profileNumber(p.calorieGoal,1000,8000))errors.push('Укажи ориентир калорий от 1000 до 8000 или выбери режим без норм.');
+      if(p.proteinGoal!=null&&(!profileNumber(p.proteinGoal,1,500)||p.proteinGoal*4>p.calorieGoal))errors.push('Проверь ориентир белка: от 1 до 500 г, в пределах выбранной калорийности.');
+      if(p.nutritionMode==='auto'){try{estimateNutrition(p)}catch(e){errors.push(e.message)}}
+    }
+  }
+  if(stage==='all'||stage==='tracking'){
+    if(!p.tracking||!TRACK_KEYS.some(k=>p.tracking[k]===true))errors.push('Выбери хотя бы один показатель для дневника.');
+  }
+  return errors;
+}
+function completeProfile(draft,previous,now){
+  const errors=validateProfileDraft(draft);if(errors.length)throw Error(errors[0]);
+  const p=JSON.parse(JSON.stringify(draft));p.version=1;p.completed=true;
+  p.musclePriority=p.goal==='gain'&&p.musclePriority===true;
+  if(!['lose','gain'].includes(p.goal))p.targetWeight=null;
+  if(p.goal==='diary'){p.nutritionMode='none';p.calorieGoal=null;p.proteinGoal=null;p.targetWeight=null}
+  if(p.nutritionMode==='none'){p.calorieGoal=null;p.proteinGoal=null}
+  if(p.nutritionMode!=='auto'){delete p.age;delete p.height;delete p.sex;delete p.activity;delete p.autoEligible;delete p.estimate}
+  if(p.goal!=='diary')p.tracking.weight=true;
+  p.startDate=previous&&previous.goal===p.goal&&previous.startWeight===p.startWeight&&previous.targetWeight===p.targetWeight?previous.startDate:now;
+  return p;
+}
+function weightGoalProgress(profile,weight){
+  if(!profile||!['lose','gain'].includes(profile.goal)||!profileNumber(weight,1,1000)||!profileNumber(profile.startWeight,1,1000)||!profileNumber(profile.targetWeight,1,1000)||profile.startWeight===profile.targetWeight)return null;
+  const fraction=(weight-profile.startWeight)/(profile.targetWeight-profile.startWeight);
+  return {percent:Math.max(0,Math.min(100,fraction*100)),reached:fraction>=1,remaining:fraction>=1?0:Math.abs(profile.targetWeight-weight)};
+}
+function installProfileSettings(state,profile,now){
+  const previous=getUserProfile(state),newBaseline=!previous||previous.goal!==profile.goal||previous.startWeight!==profile.startWeight||previous.targetWeight!==profile.targetWeight;
+  state.profile=profile;state.goal=profile.calorieGoal??0;
+  if(newBaseline&&profile.goal!=='diary'&&profile.startDate===now&&profileNumber(profile.startWeight,1,1000)&&!Object.hasOwn(state.days[now]||{},'weight'))(state.days[now]??={foods:[]}).weight=profile.startWeight;
+  return state;
+}
+
+</script>
+<script>
 let storageReady=false;
 
-const $=id=>document.getElementById(id), today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const base=[['Яйцо С0 без скорлупы',155,13,11,1],['Масло растительное',900,0,100,0],['Колбаса варёная',250,12,22,2],['Колбаса копчёная',365,17,32,2],['Помидор',18,1,0.2,4],['Хлеб белый',250,8,3,49],['Куриная грудка готовая',165,31,3.6,0],['Рис варёный',130,2.7,0.3,28],['Гречка варёная',110,4,1,21],['Макароны варёные',150,5,1,29],['Картофель варёный',82,2,0.1,18],['Овсянка сухая',370,13,7,62],['Творог 5%',121,17,5,3],['Молоко 2.5%',52,3,2.5,4.7],['Банан',89,1.1,0.3,23],['Яблоко',52,0.3,0.2,14],['Говядина готовая',200,26,10,0],['Йогурт натуральный',65,4,3,5],['Сыр',350,25,27,1],['Тунец в собственном соку',110,24,1,0]];let state={goal:2650,custom:[],days:{}};try{let s=localStorage.getItem('my-health-v3');if(s)state=JSON.parse(s)}catch(e){$('storage').textContent='Локальное хранение недоступно'};$('date').value=today();$('goal').value=state.goal;function day(){return state.days[$('date').value]??=( {foods:[]} )}function save(){if(!storageReady)return;try{localStorage.setItem('my-health-v3',JSON.stringify(state));$('storage').textContent='Данные сохранены локально.'}catch(e){$('storage').textContent='Сохранение недоступно: скачай резервную копию.'}}function totals(d){return d.foods.reduce((a,r)=>a.map((v,i)=>v+r[i+1]*r[5]/100),[0,0,0,0])}function el(tag,txt){let x=document.createElement(tag);x.textContent=txt;return x}function options(){let s=$('product');s.replaceChildren();[...base,...state.custom].forEach((r,i)=>{let o=el('option',r[0]);o.value=i;s.append(o)})}function render(){let d=day(),t=totals(d);$('summary').innerHTML=`<div class="big">${Math.round(t[0])} / ${state.goal} ккал</div><small>Осталось ${Math.max(0,Math.round(state.goal-t[0]))} ккал</small><progress max="${state.goal}" value="${t[0]}"></progress>`;[140,80,Math.round((state.goal-140*4-80*9)/4)].forEach((g,i)=>{$('summary').insertAdjacentHTML('beforeend',`<div style="margin-top:10px">${['Белки','Жиры','Углеводы'][i]}: ${Math.round(t[i+1])} / ${g} г</div><progress max="${g}" value="${t[i+1]}"></progress>`)});$('advice').textContent=t[2]>80?'Жиров уже больше ориентира. Остальные приёмы пищи можно сделать с упором на белки и углеводы.':'Ориентир — небольшой профицит, а не максимальное количество еды.';let body=$('foods');body.replaceChildren();d.foods.forEach((r,i)=>{let tr=el('tr','');[(r[6]?r[6]+' · ':'')+r[0],r[5],Math.round(r[1]*r[5]/100)].forEach(x=>tr.append(el('td',x)));let td=el('td',''),b=el('button','×');b.onclick=()=>{d.foods.splice(i,1);render()};td.append(b);tr.append(td);body.append(tr)});['weight','waist','steps','floors'].forEach(k=>$(k).value=d[k]??'');$('done').textContent=d.done?'✓ Тренировка выполнена (отменить)':'Отметить тренировку';history();save()}function inPeriod(k){let n=+(document.querySelector("#period button.active")?.dataset.n||7);let diff=(new Date($("date").value+"T12:00:00")-new Date(k+"T12:00:00"))/86400000;return diff>=0&&diff<n}function history(){let keys=Object.keys(state.days).sort(),body=$('historyRows');body.replaceChildren();keys.slice(-30).reverse().forEach(k=>{let d=state.days[k],tr=el('tr','');[k,d.weight??'—',Math.round(totals(d)[0]),d.steps??'—'].forEach(v=>tr.append(el('td',v)));body.append(tr)});let w=keys.filter(k=>state.days[k].weight>0 && inPeriod(k)).map(k=>[k,state.days[k].weight]);let c=$('chart').getContext('2d');c.clearRect(0,0,600,160);c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line');c.strokeRect(35,10,550,130);let lo=Math.min(71,...w.map(x=>x[1])),hi=Math.max(76,...w.map(x=>x[1]));let y=v=>140-(v-lo)/(hi-lo)*130;c.strokeStyle='#e5b679';c.setLineDash([5,5]);c.beginPath();c.moveTo(35,y(75));c.lineTo(585,y(75));c.stroke();c.setLineDash([]);c.fillStyle='#888890';c.fillText('75 кг',2,y(75));c.strokeStyle='#30b862';c.fillStyle='#30b862';c.beginPath();w.forEach((v,i)=>{let x=35+i*550/Math.max(1,w.length-1);if(i)c.lineTo(x,y(v[1]));else c.moveTo(x,y(v[1]))});c.stroke();w.forEach((v,i)=>{c.beginPath();c.arc(35+i*550/Math.max(1,w.length-1),y(v[1]),3,0,Math.PI*2);c.fill()});let now=new Date($('date').value+'T12:00:00'),diff=k=>(now-new Date(k+'T12:00:00'))/86400000, all=keys.filter(k=>state.days[k].weight>0).map(k=>[k,state.days[k].weight]), a=all.filter(x=>diff(x[0])>=0&&diff(x[0])<7),b=all.filter(x=>diff(x[0])>=7&&diff(x[0])<14),avg=l=>l.reduce((s,x)=>s+x[1],0)/l.length;let msg='Для оценки темпа нужны хотя бы 4 взвешивания в каждой из двух недель.';if(a.length>=4&&b.length>=4){let delta=avg(a)-avg(b);msg=`Средний вес недели: ${avg(a).toFixed(2)} кг. Изменение: ${delta.toFixed(2)} кг. `+(delta<0.05?'Если так продолжается 2 недели, добавь 100–150 ккал.':delta>0.3?'Если темп устойчивый или растёт талия, уменьши норму на 100–150 ккал.':'Сохраняй текущую калорийность.')} $('trend').textContent=msg}
-$('add').onclick=()=>{let g=+$('grams').value;if(g>0){day().foods.push([...([...base,...state.custom][+$('product').value]),g,$('meal').value]);render()}};$('custom').onclick=()=>{let n=$('name').value.trim(),v=['k','p','f','c'].map(k=>+$(k).value);if(n&&v.every(x=>Number.isFinite(x)&&x>=0)&&$('k').value!==''){state.custom.push([n,...v]);options();$('product').value=base.length+state.custom.length-1;save()}};$('date').onchange=render;$('goal').onchange=()=>{let v=+$('goal').value;if(v>=1500&&v<=4000)state.goal=v;else $('goal').value=state.goal;render()};['weight','waist','steps','floors'].forEach(k=>$(k).onchange=()=>{let v=$(k).value;if(v!==''&&+v>=0)day()[k]=+v;else delete day()[k];render()});$('done').onclick=()=>{day().done=!day().done;render()};function training(){let g=$('gear').value;let list=g==='band'?['Тяга резинки сидя с надёжным креплением на уровне груди','Сгибание рук сидя с резинкой','Разведение лёгкой резинки перед грудью']:g==='bottle'?['Тяга лёгких гантелей с опорой грудью на устойчивую поверхность','Сгибания рук сидя','Разгибания рук лёжа с лёгкими бутылками','Разведения рук сидя с лёгким весом']:['Сведение лопаток сидя','Мягкое изометрическое напряжение рук с самосопротивлением','Подъём рук сидя без веса'];$('exercises').replaceChildren();list.forEach(x=>{let p=el('p',x+' · 1–2 × 10–15 (изометрия: 5–10 секунд)');$('exercises').append(p)});$('search').href='https://www.google.com/search?q='+encodeURIComponent('техника '+list[0]+' упражнения верх тела физиотерапевт сидя');}$('gear').onchange=training;let records=[];$('xml').onchange=async()=>{try{let f=$('xml').files[0];if(!f)return;let s=await f.text();let re=/<Record\b[^>]*>/g;records=[];for(let m of s.matchAll(re)){let attrs=Object.fromEntries([...m[0].matchAll(/([\w]+)="([^"]*)"/g)].map(a=>[a[1],a[2]]));if(['HKQuantityTypeIdentifierStepCount','HKQuantityTypeIdentifierFlightsClimbed'].includes(attrs.type)&&attrs.startDate&&Number.isFinite(+attrs.value))records.push(attrs)}let sources=[...new Set(records.map(r=>r.sourceName||'Неизвестный'))];$('source').replaceChildren();sources.forEach(s=>{let o=el('option',s);o.value=s;$('source').append(o)});$('importStatus').textContent=`Найдено записей: ${records.length}. Выбери один источник, чтобы уменьшить двойной учёт.`}catch(e){$('importStatus').textContent='Не удалось прочитать XML.'}};$('import').onclick=()=>{let s=$('source').value;if(!s||!records.length)return;let map={},seen=new Set();for(let r of records){if((r.sourceName||'Неизвестный')!==s)continue;let key=[r.type,r.startDate,r.endDate,r.value].join('|');if(seen.has(key))continue;seen.add(key);let k=r.startDate.slice(0,10),type=r.type.endsWith('StepCount')?'steps':'floors';map[k]??={};map[k][type]=(map[k][type]||0)+ +r.value}Object.entries(map).forEach(([k,v])=>Object.assign(state.days[k]??={foods:[]},v));$('importStatus').textContent=`Импортировано дней: ${Object.keys(map).length}. Возможны расхождения с Apple Health из-за пересечений интервалов и распределения записей по дате начала.`;render()};$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='75kg-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('restore').onchange=async()=>{try{let s=JSON.parse(await $('restore').files[0].text());if(!s.days||!Array.isArray(s.custom)||!Number.isFinite(s.goal)||!Object.values(s.days).every(d=>Array.isArray(d.foods)))throw Error();if(confirm('Заменить текущий дневник резервной копией?')){state=s;$('goal').value=s.goal;options();render()}}catch(e){alert('Некорректная резервная копия')}};options();training();render();
+const $=id=>document.getElementById(id), today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const base=[['Яйцо С0 без скорлупы',155,13,11,1],['Масло растительное',900,0,100,0],['Колбаса варёная',250,12,22,2],['Колбаса копчёная',365,17,32,2],['Помидор',18,1,0.2,4],['Хлеб белый',250,8,3,49],['Куриная грудка готовая',165,31,3.6,0],['Рис варёный',130,2.7,0.3,28],['Гречка варёная',110,4,1,21],['Макароны варёные',150,5,1,29],['Картофель варёный',82,2,0.1,18],['Овсянка сухая',370,13,7,62],['Творог 5%',121,17,5,3],['Молоко 2.5%',52,3,2.5,4.7],['Банан',89,1.1,0.3,23],['Яблоко',52,0.3,0.2,14],['Говядина готовая',200,26,10,0],['Йогурт натуральный',65,4,3,5],['Сыр',350,25,27,1],['Тунец в собственном соку',110,24,1,0]];let state={goal:0,custom:[],days:{}};try{let s=localStorage.getItem('my-health-v3');if(s)state=JSON.parse(s)}catch(e){$('storage').textContent='Локальное хранение недоступно'};$('date').value=today();$('goal').value=state.goal;function day(){return state.days[$('date').value]??=( {foods:[]} )}function save(){if(!storageReady)return;try{localStorage.setItem('my-health-v3',JSON.stringify(state));$('storage').textContent='Данные сохранены локально.'}catch(e){$('storage').textContent='Сохранение недоступно: скачай резервную копию.'}}function totals(d){return d.foods.reduce((a,r)=>a.map((v,i)=>v+r[i+1]*r[5]/100),[0,0,0,0])}function el(tag,txt){let x=document.createElement(tag);x.textContent=txt;return x}function options(){let s=$('product');s.replaceChildren();[...base,...state.custom].forEach((r,i)=>{let o=el('option',r[0]);o.value=i;s.append(o)})}function render(){let d=day(),t=totals(d);$('summary').textContent=Math.round(t[0])+' ккал';$('advice').textContent='';let body=$('foods');body.replaceChildren();d.foods.forEach((r,i)=>{let tr=el('tr','');[(r[6]?r[6]+' · ':'')+r[0],r[5],Math.round(r[1]*r[5]/100)].forEach(x=>tr.append(el('td',x)));let td=el('td',''),b=el('button','×');b.onclick=()=>{d.foods.splice(i,1);render()};td.append(b);tr.append(td);body.append(tr)});['weight','waist','steps','floors'].forEach(k=>$(k).value=d[k]??'');$('done').textContent=d.done?'✓ Тренировка выполнена (отменить)':'Отметить тренировку';history();save()}function inPeriod(k){let n=+(document.querySelector("#period button.active")?.dataset.n||7);let diff=(new Date($("date").value+"T12:00:00")-new Date(k+"T12:00:00"))/86400000;return diff>=0&&diff<n}function history(){let body=$('historyRows');body.replaceChildren();Object.keys(state.days).sort().slice(-30).reverse().forEach(k=>{let d=state.days[k],tr=el('tr','');[k,d.weight??'—',Math.round(totals(d)[0]),d.steps??'—'].forEach(v=>tr.append(el('td',v)));body.append(tr)});$('trend').textContent='Сравнивай вес в похожих условиях и смотри на средние значения.'}
+$('add').onclick=()=>{let g=+$('grams').value;if(g>0){day().foods.push([...([...base,...state.custom][+$('product').value]),g,$('meal').value]);render()}};$('custom').onclick=()=>{let n=$('name').value.trim(),v=['k','p','f','c'].map(k=>+$(k).value);if(n&&v.every(x=>Number.isFinite(x)&&x>=0)&&$('k').value!==''){state.custom.push([n,...v]);options();$('product').value=base.length+state.custom.length-1;save()}};$('date').onchange=render;$('goal').onchange=()=>{let v=+$('goal').value;if(v>=1500&&v<=4000)state.goal=v;else $('goal').value=state.goal;render()};['weight','waist','steps','floors'].forEach(k=>$(k).onchange=()=>{let v=$(k).value;if(v!==''&&+v>=0)day()[k]=+v;else delete day()[k];render()});$('done').onclick=()=>{day().done=!day().done;render()};function training(){let g=$('gear').value;let list=g==='band'?['Тяга резинки сидя с надёжным креплением на уровне груди','Сгибание рук сидя с резинкой','Разведение лёгкой резинки перед грудью']:g==='bottle'?['Тяга лёгких гантелей с опорой грудью на устойчивую поверхность','Сгибания рук сидя','Разгибания рук лёжа с лёгкими бутылками','Разведения рук сидя с лёгким весом']:['Сведение лопаток сидя','Мягкое изометрическое напряжение рук с самосопротивлением','Подъём рук сидя без веса'];$('exercises').replaceChildren();list.forEach(x=>{let p=el('p',x+' · 1–2 × 10–15 (изометрия: 5–10 секунд)');$('exercises').append(p)});$('search').href='https://www.google.com/search?q='+encodeURIComponent('техника '+list[0]+' упражнения верх тела физиотерапевт сидя');}$('gear').onchange=training;let records=[];$('xml').onchange=async()=>{try{let f=$('xml').files[0];if(!f)return;let s=await f.text();let re=/<Record\b[^>]*>/g;records=[];for(let m of s.matchAll(re)){let attrs=Object.fromEntries([...m[0].matchAll(/([\w]+)="([^"]*)"/g)].map(a=>[a[1],a[2]]));if(['HKQuantityTypeIdentifierStepCount','HKQuantityTypeIdentifierFlightsClimbed'].includes(attrs.type)&&attrs.startDate&&Number.isFinite(+attrs.value))records.push(attrs)}let sources=[...new Set(records.map(r=>r.sourceName||'Неизвестный'))];$('source').replaceChildren();sources.forEach(s=>{let o=el('option',s);o.value=s;$('source').append(o)});$('importStatus').textContent=`Найдено записей: ${records.length}. Выбери один источник, чтобы уменьшить двойной учёт.`}catch(e){$('importStatus').textContent='Не удалось прочитать XML.'}};$('import').onclick=()=>{let s=$('source').value;if(!s||!records.length)return;let map={},seen=new Set();for(let r of records){if((r.sourceName||'Неизвестный')!==s)continue;let key=[r.type,r.startDate,r.endDate,r.value].join('|');if(seen.has(key))continue;seen.add(key);let k=r.startDate.slice(0,10),type=r.type.endsWith('StepCount')?'steps':'floors';map[k]??={};map[k][type]=(map[k][type]||0)+ +r.value}Object.entries(map).forEach(([k,v])=>Object.assign(state.days[k]??={foods:[]},v));$('importStatus').textContent=`Импортировано дней: ${Object.keys(map).length}. Возможны расхождения с Apple Health из-за пересечений интервалов и распределения записей по дате начала.`;render()};$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='health-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('restore').onchange=async()=>{try{let s=JSON.parse(await $('restore').files[0].text());if(!s.days||!Array.isArray(s.custom)||!Number.isFinite(s.goal)||!Object.values(s.days).every(d=>Array.isArray(d.foods)))throw Error();if(confirm('Заменить текущий дневник резервной копией?')){state=s;$('goal').value=s.goal;options();render()}}catch(e){alert('Некорректная резервная копия')}};options();training();render();
 function tab(t){for(const k of ['dashboard','food','activity','training','history','profile']) $(k).hidden=!(k===t||(t==='history'&&k==='activity'));document.querySelectorAll('#bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));$('pageTitle').textContent=({dashboard:'Сводка',food:'Питание',training:'Спорт',history:'Обзор',profile:'Профиль'})[t];window.scrollTo(0,0)}
-const oldRender=render;render=function(){oldRender();let d=day(), w=Object.keys(state.days).sort().filter(k=>k<=$('date').value&&state.days[k].weight>0).pop(),v=w?state.days[w].weight:72;$('currentWeight').textContent=v.toFixed(1);$('weightProgress').value=Math.max(0,v-72);$('weightHint').textContent=v>=75?'Целевой вес достигнут':`До цели ${(75-v).toFixed(1)} кг`;$('dashSteps').textContent=d.steps??'—';$('dashSleep').textContent=d.sleep==null?'—':d.sleep+' ч';let t=totals(d);$('dailyTip').textContent=t[1]<140?'До ориентира белка: '+Math.round(140-t[1])+' г. Подойдут творог, курица, рыба.':'Ориентир по белку выполнен.';for(let k of ['sleep','arm','chest','shoulders','pain'])$(k).value=d[k]??'';for(let k of ['swelling','unstable'])$(k).checked=!!d[k];$('kneeStatus').textContent=d.swelling||d.unstable||d.pain>0?'При симптомах не повышай нагрузку; прекрати провоцирующие упражнения и обратись к специалисту.':'Отсутствие симптомов не заменяет допуск врача.';for(let [id,key,format] of [['lifts','lifts',r=>`${r.name} · ${r.sets} × ${r.reps} · ${r.load} кг`],['walks','walks',r=>`${r.minutes} мин · ${r.speed} км/ч · ${r.incline}° · ${(r.minutes*r.speed/60).toFixed(2)} км`]]){ $(id).replaceChildren();(d[key]||[]).forEach((r,i)=>{let p=el('p',format(r)+' '),b=el('button','×');b.onclick=()=>{d[key].splice(i,1);render()};p.append(b);$(id).append(p)})};$('measureHistory').replaceChildren();$('photos').replaceChildren();for(let k of Object.keys(state.days).sort().reverse().slice(0,30)){let q=state.days[k];if(q.waist||q.arm||q.chest||q.shoulders)$('measureHistory').append(el('p',`${k} · талия ${q.waist??'—'} · рука ${q.arm??'—'} · грудь ${q.chest??'—'} · плечи ${q.shoulders??'—'} см`));if(q.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(q.photo)){let img=el('img','');img.src=q.photo;let b=el('button','Удалить фото '+k);b.onclick=()=>{delete q.photo;render()};$('photos').append(el('p',k),img,b)}}};
+const oldRender=render;render=function(){oldRender();let d=day();$('dashSteps').textContent=d.steps??'—';$('dashSleep').textContent=d.sleep==null?'—':d.sleep+' ч';$('dailyTip').textContent='';for(let k of ['sleep','arm','chest','shoulders','pain'])$(k).value=d[k]??'';for(let k of ['swelling','unstable'])$(k).checked=!!d[k];$('kneeStatus').textContent=d.swelling||d.unstable||d.pain>0?'При симптомах не повышай нагрузку; прекрати провоцирующие упражнения и обратись к специалисту.':'Отсутствие симптомов не заменяет допуск врача.';for(let [id,key,format] of [['lifts','lifts',r=>`${r.name} · ${r.sets} × ${r.reps} · ${r.load} кг`],['walks','walks',r=>`${r.minutes} мин · ${r.speed} км/ч · ${r.incline}° · ${(r.minutes*r.speed/60).toFixed(2)} км`]]){ $(id).replaceChildren();(d[key]||[]).forEach((r,i)=>{let p=el('p',format(r)+' '),b=el('button','×');b.onclick=()=>{d[key].splice(i,1);render()};p.append(b);$(id).append(p)})};$('measureHistory').replaceChildren();$('photos').replaceChildren();for(let k of Object.keys(state.days).sort().reverse().slice(0,30)){let q=state.days[k];if(q.waist||q.arm||q.chest||q.shoulders)$('measureHistory').append(el('p',`${k} · талия ${q.waist??'—'} · рука ${q.arm??'—'} · грудь ${q.chest??'—'} · плечи ${q.shoulders??'—'} см`));if(q.photo&&/^data:image\/(jpeg|png|webp);base64,/.test(q.photo)){let img=el('img','');img.src=q.photo;let b=el('button','Удалить фото '+k);b.onclick=()=>{delete q.photo;render()};$('photos').append(el('p',k),img,b)}}};
 for(let k of ['sleep','arm','chest','shoulders','pain'])$(k).onchange=()=>{let x=$(k).value;if(x!==''&&+x>=0&&(k!=='pain'||+x<=10)&&(k!=='sleep'||+x<=24))day()[k]=+x;else delete day()[k];render()};for(let k of ['swelling','unstable'])$(k).onchange=()=>{day()[k]=$(k).checked;render()};
 $('addLift').onclick=()=>{let name=$('liftName').value.trim(),sets=+$('sets').value,reps=+$('reps').value,load=+$('load').value;if(name&&sets>0&&reps>0&&load>=0){(day().lifts??=[]).push({name,sets,reps,load});render()}};$('addWalk').onclick=()=>{let minutes=+$('minutes').value,speed=+$('speed').value,incline=+$('incline').value;if(minutes>0&&speed>0&&speed<=10&&incline>=0&&incline<=15){(day().walks??=[]).push({minutes,speed,incline});render()}};
 $('filterFood').oninput=()=>{let q=$('filterFood').value.toLowerCase();options();for(let o of [...$('product').options])if(!o.textContent.toLowerCase().includes(q))o.remove()};const oldAdd=$('add').onclick;$('add').onclick=()=>{if($('product').selectedIndex>=0)oldAdd()};$('favoriteSave').onclick=()=>{if(day().foods.length){state.favorite=JSON.parse(JSON.stringify(day().foods));save();alert('Шаблон сохранён')}};$('favoriteAdd').onclick=()=>{if(state.favorite&&confirm('Добавить все продукты шаблона?')){day().foods.push(...JSON.parse(JSON.stringify(state.favorite)));render()}};
@@ -170,7 +285,7 @@ render();tab('dashboard');if('serviceWorker'in navigator&&location.protocol==='h
 // Keep the existing IndexedDB name, version, store and key. Hydrate before any save.
 let db=null;const localSave=save;let ready=false;
 save=function(){if(!storageReady)return;localSave();if(db&&ready){try{let tx=db.transaction('data','readwrite');tx.objectStore('data').put(state,'state');tx.onerror=()=>{$('storage').textContent='Ошибка IndexedDB; сделай резервную копию.'}}catch(e){$('storage').textContent='IndexedDB недоступна. Сделай резервную копию.'}}};
-function finishStorage(message){if(storageReady)return;storageReady=true;ready=true;document.querySelector('main').inert=false;document.querySelector('main').setAttribute('aria-busy','false');$('loading').hidden=true;render();if(message)$('storage').textContent=message}
+function finishStorage(message){if(storageReady)return;storageReady=true;ready=true;document.querySelector('main').inert=false;document.querySelector('main').setAttribute('aria-busy','false');$('loading').hidden=true;render();document.dispatchEvent(new Event('health:storage-ready'));if(message)$('storage').textContent=message}
 try{let req=indexedDB.open('my-health',1);
 req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('data'))req.result.createObjectStore('data')};
 req.onerror=()=>finishStorage('IndexedDB недоступна. Используется локальное сохранение.');
@@ -183,7 +298,7 @@ r.onerror=()=>{db.close();db=null;finishStorage('Не удалось прочи�
 }catch(e){db.close();db=null;finishStorage('Не удалось прочитать IndexedDB. Используется локальное сохранение.')}}
 }catch(e){finishStorage('IndexedDB недоступна. Используется локальное сохранение.')}
 
-const prevRender=render;render=function(){prevRender();let d=day(),t=totals(d),n=Math.round(t[0]),g=state.goal; $('dayTitle').textContent=new Date($('date').value+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('kneeDash').textContent=d.swelling||d.unstable||d.pain>0?'Есть симптомы — не повышать нагрузку':d.pain===0?'Боль не отмечена':'Нет отметки';let box=$('nutritionTop');box.innerHTML=`<div class="nutrow"><div class="ring" style="--pct:${Math.min(100,n/g*100)}%"><div><strong>${n}</strong><small>ккал</small></div></div><div><small>Дневная цель</small><h2>${g} ккал</h2><small>Осталось</small><h2 class="green">${Math.max(0,g-n)} ккал</h2></div></div><div class="macros">${['Белки','Жиры','Углеводы'].map((k,i)=>`<div><small>${k}</small><b>${Math.round(t[i+1])} г</b><progress max="${[140,80,Math.max(1,Math.round((g-1280)/4))][i]}" value="${t[i+1]}"></progress></div>`).join('')}</div>`;for(let [id,key,title] of [['stepChart','steps','Шаги'],['calChart','cal','Калории']]){let vals=Object.keys(state.days).sort().filter(inPeriod).map(k=>key==='cal'?(state.days[k].foods.length?Math.round(totals(state.days[k])[0]):null):state.days[k].steps).filter(v=>v!=null);let a=$(id);a.replaceChildren(el('h2',title));if(!vals.length){a.append(el('small','Нет записей за период'));continue}a.append(el('div',Math.round(vals.reduce((x,y)=>x+y,0)/vals.length)+' в среднем за дни с данными'));let bars=el('div','');bars.className='bars';let max=Math.max(1,...vals);vals.slice(-30).forEach(v=>{let bar=el('div','');bar.style.height=Math.max(1,v/max*100)+'%';bar.title=String(v);bars.append(bar)});a.append(bars)}};
+const prevRender=render;render=function(){prevRender();let d=day(),t=totals(d),n=Math.round(t[0]),g=state.goal; $('dayTitle').textContent=new Date($('date').value+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('kneeDash').textContent=d.swelling||d.unstable||d.pain>0?'Есть симптомы — не повышать нагрузку':d.pain===0?'Боль не отмечена':'Нет отметки';let box=$('nutritionTop');box.textContent=n+' ккал';for(let [id,key,title] of [['stepChart','steps','Шаги'],['calChart','cal','Калории']]){let vals=Object.keys(state.days).sort().filter(inPeriod).map(k=>key==='cal'?(state.days[k].foods.length?Math.round(totals(state.days[k])[0]):null):state.days[k].steps).filter(v=>v!=null);let a=$(id);a.replaceChildren(el('h2',title));if(!vals.length){a.append(el('small','Нет записей за период'));continue}a.append(el('div',Math.round(vals.reduce((x,y)=>x+y,0)/vals.length)+' в среднем за дни с данными'));let bars=el('div','');bars.className='bars';let max=Math.max(1,...vals);vals.slice(-30).forEach(v=>{let bar=el('div','');bar.style.height=Math.max(1,v/max*100)+'%';bar.title=String(v);bars.append(bar)});a.append(bars)}};
 try{$('theme').value=localStorage.getItem('health-theme')||'auto'}catch(e){};function theme(){let v=$('theme').value;document.documentElement.dataset.theme=v;try{localStorage.setItem('health-theme',v)}catch(e){}}$('theme').onchange=theme;theme();document.querySelectorAll('#period button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#period button').forEach(x=>x.classList.toggle('active',x===b));render()});document.querySelector('#period button').classList.add('active');
 $('stepFile').onchange=async()=>{try{let q=JSON.parse(await $('stepFile').files[0].text());if(!/^\d{4}-\d{2}-\d{2}$/.test(q.date)||!Number.isFinite(q.steps)||q.steps<0)throw Error();(state.days[q.date]??={foods:[]}).steps=Math.round(q.steps);$('date').value=q.date;render();$('importStatus').textContent='Шаги импортированы.'}catch(e){$('importStatus').textContent='Некорректный JSON.'}};let tick;$('timer').onclick=()=>{clearInterval(tick);let end=Date.now()+60000;function update(){let n=Math.max(0,Math.ceil((end-Date.now())/1000));$('timerText').textContent=n?n+' сек':'Отдых завершён';if(!n)clearInterval(tick)}update();tick=setInterval(update,250)};
 $('report').onclick=()=>{let lines=['Отчёт «Моё здоровье»','Цель калорий: '+state.goal];Object.keys(state.days).sort().slice(-30).forEach(k=>{let d=state.days[k],t=totals(d);lines.push(`${k}: вес ${d.weight??'—'}, ккал ${Math.round(t[0])}, БЖУ ${t.slice(1).map(Math.round).join('/')}, шаги ${d.steps??'—'}, талия ${d.waist??'—'}, боль ${d.pain??'—'}, отёк ${d.swelling?'да':'не отмечен'}, нестабильность ${d.unstable?'да':'не отмечена'}, силовых записей ${(d.lifts||[]).length}, дорожка ${(d.walks||[]).length}`)});let a=el('a','');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='health-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};render();
@@ -254,9 +369,9 @@ box.replaceChildren();let heading=el('div','');heading.className='category';head
 let number=el('div',formatNumber(all.reduce((a,b)=>a+b,0)/all.length));number.className='chart-number';number.append(el('small',key==='cal'?' ккал в среднем':' шагов в среднем'));box.append(number,el('small','За дни с данными'));let bars=el('div','');bars.className='bars';bars.setAttribute('role','img');bars.setAttribute('aria-label',title+' за выбранный период');let max=Math.max(1,...series.map(x=>x.value??0));series.forEach(x=>{let bar=el('div','');bar.style.height=(x.value==null?0:Math.max(1,x.value/max*100))+'%';bar.style.visibility=x.value==null?'hidden':'visible';bar.title=x.date+': '+(x.value==null?'нет записи':formatNumber(x.value));bars.append(bar)});let labels=el('div','');labels.className='chart-labels';if(n===7)dates.forEach(k=>labels.append(el('span',new Date(k+'T12:00:00').toLocaleDateString('ru-RU',{weekday:'short'}))));else for(let k of [dates[0],dates[Math.floor(n/2)],dates.at(-1)])labels.append(el('span',new Date(k+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})));box.append(bars,labels)}
 function drawWeight(){let dates=periodDates(),values=dates.map((k,i)=>({i,value:state.days[k]?.weight})).filter(x=>x.value>0),canvas=$('chart'),c=canvas.getContext('2d'),color=getComputedStyle(document.documentElement).getPropertyValue('--purple').trim(),muted=getComputedStyle(document.documentElement).getPropertyValue('--muted').trim();c.clearRect(0,0,600,160);$('weightEmpty').textContent=values.length?'':'Добавь утренний вес в показателях ниже.';$('weightOverview').textContent=values.length?values.at(-1).value.toLocaleString('ru-RU',{minimumFractionDigits:1})+' кг':'Нет записей';if(!values.length)return;let lo=Math.min(...values.map(x=>x.value))-.4,hi=Math.max(...values.map(x=>x.value))+.4,y=v=>132-(v-lo)/(hi-lo)*112,px=i=>45+i*535/Math.max(1,dates.length-1);c.font='18px system-ui';c.lineWidth=1;c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--line').trim();c.fillStyle=muted;for(let j=0;j<3;j++){let v=lo+(hi-lo)*j/2,yy=y(v);c.beginPath();c.moveTo(45,yy);c.lineTo(585,yy);c.stroke();c.fillText(v.toFixed(1),0,yy+5)}let path=()=>{c.beginPath();values.forEach((v,i)=>i?c.lineTo(px(v.i),y(v.value)):c.moveTo(px(v.i),y(v.value)))};path();c.lineTo(px(values.at(-1).i),140);c.lineTo(px(values[0].i),140);c.closePath();let gradient=c.createLinearGradient(0,15,0,140);gradient.addColorStop(0,color+'45');gradient.addColorStop(1,color+'05');c.fillStyle=gradient;c.fill();path();c.strokeStyle=color;c.lineWidth=2.5;c.stroke();values.forEach(v=>{c.beginPath();c.arc(px(v.i),y(v.value),3.5,0,Math.PI*2);c.fillStyle=color;c.fill()});c.fillStyle=muted;c.font='16px system-ui';for(let [i,align] of [[0,'left'],[Math.floor(dates.length/2),'center'],[dates.length-1,'right']]){c.textAlign=align;c.fillText(new Date(dates[i]+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}),px(i),158)}}
 const renderDiary=render;
-render=function(){renderDiary();let d=day(),t=totals(d),n=Math.round(t[0]),g=state.goal,pct=Math.min(100,Math.max(0,n/g*100));$('summary').innerHTML='<div class="summary-line"><strong>'+formatNumber(n)+'</strong><small>из '+formatNumber(g)+' ккал</small></div><div class="summary-progress"><progress max="'+g+'" value="'+n+'" aria-label="Калории за день"></progress><span>'+Math.round(n/g*100)+' %</span></div>';
+render=function(){renderDiary();let d=day(),t=totals(d),n=Math.round(t[0]);$('summary').innerHTML='<div class="summary-line"><strong>'+formatNumber(n)+'</strong><small>ккал записано</small></div>';
 $('nutritionTop').querySelectorAll('progress').forEach((p,i)=>p.setAttribute('aria-label',['Белки','Жиры','Углеводы'][i]));$('nutritionTop').querySelectorAll('h2').forEach(h=>{h.textContent=h.textContent.replace(/\d+/,m=>formatNumber(+m))});
-let w=Object.keys(state.days).sort().filter(k=>k<=$('date').value&&state.days[k].weight>0).pop();if(!w){$('currentWeight').textContent='—';$('weightHint').textContent='Цель: 75,0 кг';$('weightProgress').value=0}else{$('currentWeight').textContent=state.days[w].weight.toLocaleString('ru-RU',{minimumFractionDigits:1});$('weightHint').textContent='Цель: 75,0 кг · '+(w===$('date').value?'сегодня':new Date(w+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}))}
+let w=Object.keys(state.days).sort().filter(k=>k<=$('date').value&&state.days[k].weight>0).pop();$('currentWeight').textContent=w?state.days[w].weight.toLocaleString('ru-RU',{minimumFractionDigits:1}):'—';$('weightHint').textContent=w?new Date(w+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}):'Нет записей';$('weightProgress').hidden=true;
 $('dashSteps').textContent=d.steps==null?'—':formatNumber(d.steps);$('dashSleep').textContent=d.sleep==null?'—':Math.floor(d.sleep)+' ч'+(Math.round(d.sleep%1*60)?' '+Math.round(d.sleep%1*60)+' мин':'');$('trainingDash').textContent=d.done?'Тренировка выполнена':(d.lifts?.length||d.walks?.length)?'Записей: '+((d.lifts?.length||0)+(d.walks?.length||0)):'Нет тренировки сегодня';$('trainingKnee').textContent=$('kneeDash').textContent;
 miniChart('weightSpark','weight',true);miniChart('stepsSpark','steps');miniChart('sleepSpark','sleep');
 $('mealList').replaceChildren();['Завтрак','Обед','Ужин','Перекус'].forEach((meal,i)=>{let rows=d.foods.filter(r=>(r[6]||'Перекус')===meal),sum=rows.reduce((s,r)=>s+r[1]*r[5]/100,0),b=el('button','');b.className='menu-row meal-row';b.innerHTML='<span class="metric-icon '+['orange','orange','orange','red'][i]+'">'+icon(i===0?'cup':i===3?'heart':'meal')+'</span><span><b>'+meal+'</b></span><span class="meal-kcal">'+(rows.length?formatNumber(Math.round(sum))+' ккал':'—')+'</span><span class="chevron" aria-hidden="true">›</span>';b.onclick=()=>{$('meal').value=meal;productSheet()};$('mealList').append(b)});
@@ -273,6 +388,8 @@ tab('dashboard');theme();
 // Recommendation rules: derived locally from existing diary fields; no writes or health score.
 function buildDayRecommendations(state,date) {
   const days=state.days||{}, day=days[date]||{}, cards=[];
+  const profile=getUserProfile(state);if(!profile)return cards;
+  const enabled=k=>profile.tracking[k]===true,restricted=profile.restrictions;
   const valid=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
   const dateAt=(offset)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
   const painKnown=valid(day.pain,0,10), sleepKnown=valid(day.sleep,0,24), stepsKnown=valid(day.steps,0,Infinity);
@@ -285,46 +402,48 @@ function buildDayRecommendations(state,date) {
   const number=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:1});
   const prior=Array.from({length:7},(_,i)=>({date:dateAt(-i-1),day:days[dateAt(-i-1)]}));
   const recentKnee=prior.find(x=>symptoms(x.day));
-  if(day.unstable===true) {
+  if(enabled('knee')&&day.unstable===true) {
     add('knee','urgent','Колену нужна очная оценка','Отмечено подкашивание или нестабильность.','Не продолжай провоцирующую нагрузку. Обратись за срочной медицинской оценкой, особенно если колено подкашивается при опоре.','pain');
-  } else if(kneeSymptoms) {
+  } else if(enabled('knee')&&kneeSymptoms) {
     const reasons=[painKnown&&day.pain>0?'Боль: '+number(day.pain)+' из 10':null,day.swelling===true?'отёк':null].filter(Boolean);
     add('knee','warning','Сначала позаботься о колене',reasons.join(' · ')+'.','Не повышай нагрузку и прекрати упражнения, вызывающие симптомы. При повторении или сохранении боли и отёка обратись к специалисту.','pain');
-  } else if(recentKnee) {
+  } else if(enabled('knee')&&recentKnee) {
     add('recent-knee','warning','Учти недавние симптомы','Симптомы колена записаны '+recentKnee.date+'.','Даже если сейчас лучше, не повышай нагрузку без согласованного плана реабилитации. Повторные симптомы обсуди со специалистом.','pain');
   }
   const sleepWeek=Array.from({length:7},(_,i)=>days[dateAt(-i)]?.sleep).filter(v=>valid(v,0,24));
-  if(sleepKnown&&day.sleep<7) {
+  if(enabled('sleep')&&sleepKnown&&day.sleep<7) {
     const frequent=sleepWeek.length>=4&&sleepWeek.reduce((a,b)=>a+b,0)/sleepWeek.length<7;
     add('sleep','warning',frequent?'Сну стоит уделить больше внимания':'Сделай сон приоритетом','Записано сна: '+number(day.sleep)+' ч.'+(frequent?' В среднем по '+sleepWeek.length+' записям за 7 дней — '+number(sleepWeek.reduce((a,b)=>a+b,0)/sleepWeek.length)+' ч.':''),'Общий ориентир для взрослых — не менее 7 часов. Постарайся ложиться и вставать в одно время; при регулярных проблемах со сном обратись к врачу.','sleep');
-  } else if(sleepKnown) {
+  } else if(enabled('sleep')&&sleepKnown) {
     add('sleep','info','Поддерживай режим сна','Записано сна: '+number(day.sleep)+' ч.','Сохрани привычное время сна и подъёма. Продолжительность сама по себе не показывает качество сна: учитывай сонливость и самочувствие.','sleep');
   }
   const stepHistory=prior.map(x=>x.day?.steps).filter(v=>valid(v,0,Infinity)).sort((a,b)=>a-b);
   const median=stepHistory.length?stepHistory.length%2?stepHistory[(stepHistory.length-1)/2]:(stepHistory[stepHistory.length/2-1]+stepHistory[stepHistory.length/2])/2:null;
-  if(stepsKnown&&stepHistory.length>=3&&median>0&&day.steps>median*1.5) {
-    add('activity','info','Шагов заметно больше обычного',number(day.steps)+' шагов; медиана предыдущих записей за 7 дней — '+number(median)+'.','Это сравнение с твоим дневником. Не добавляй нагрузку ради рекорда; отметь, как колено отреагировало на день.','pain');
-  } else if(trained(day)) {
-    add('recovery','info','Оставь время на восстановление','За выбранный день уже записана тренировка или ходьба.','Не добавляй тренировку ради отметки. Запланируй сон и регулярное питание; следующую нагрузку выбирай по самочувствию и плану реабилитации.','training');
-  } else if(trained(days[dateAt(-1)])) {
-    add('recovery','info','Проверь самочувствие после нагрузки','Активность записана за предыдущий день.','Перед следующей тренировкой оцени сон и симптомы колена. Не повышай нагрузку, если восстановиться ещё не удалось.','pain');
-  } else if(stepsKnown&&kneeKnown&&!kneeSymptoms&&!recentKnee) {
-    add('activity','info','Ориентируйся на переносимость нагрузки','Записано шагов: '+number(day.steps)+'.','Не нужно добирать универсальную норму шагов. Следуй согласованному плану, делай перерывы и прекращай движение, вызывающее боль.','training');
+  if(enabled('steps')&&stepsKnown&&stepHistory.length>=3&&median>0&&day.steps>median*1.5) {
+    add('activity','info','Шагов заметно больше обычного',number(day.steps)+' шагов; медиана предыдущих записей за 7 дней — '+number(median)+'.','Это сравнение с твоим дневником. Не добавляй нагрузку ради рекорда; учитывай самочувствие.'+(restricted?' Следуй согласованному плану нагрузки.':''),enabled('knee')?'pain':'steps');
+  } else if(enabled('training')&&trained(day)) {
+    add('recovery','info','Оставь время на восстановление','За выбранный день уже записана тренировка или ходьба.','Не добавляй тренировку ради отметки. Запланируй сон и регулярное питание; следующую нагрузку выбирай по самочувствию.'+(restricted?' Учитывай индивидуальный план реабилитации.':''),'training');
+  } else if(enabled('training')&&trained(days[dateAt(-1)])) {
+    add('recovery','info','Проверь самочувствие после нагрузки','Активность записана за предыдущий день.','Перед следующей тренировкой оцени восстановление. Не повышай нагрузку, если восстановиться ещё не удалось.','training');
+  } else if(enabled('steps')&&stepsKnown&&(!enabled('knee')||kneeKnown&&!kneeSymptoms&&!recentKnee)) {
+    add('activity','info','Ориентируйся на переносимость нагрузки','Записано шагов: '+number(day.steps)+'.','Не нужно добирать универсальную норму шагов. Делай перерывы и прекращай движение, вызывающее боль.'+(restricted?' Следуй согласованному плану нагрузки.':''),'steps');
   }
   const weights=Array.from({length:14},(_,i)=>({i,value:days[dateAt(-i)]?.weight})).filter(x=>valid(x.value,1,Infinity));
   const current=weights.filter(x=>x.i<7),previous=weights.filter(x=>x.i>=7);
-  if(current.length>=4&&previous.length>=4) {
+  if(enabled('weight')&&current.length>=4&&previous.length>=4) {
     const avg=xs=>xs.reduce((s,x)=>s+x.value,0)/xs.length,delta=avg(current)-avg(previous);
     add('weight','info','Смотри на средний вес','Средний вес последних 7 дней с записями — '+number(avg(current))+' кг; изменение к предыдущим 7 дням: '+(delta>0?'+':'')+number(delta)+' кг.','Сравнивай замеры в похожих условиях. Не меняй рацион по одному взвешиванию; ориентируйся на устойчивую динамику.','weight');
   }
   const missing=[];
-  if(!sleepKnown)missing.push({name:'сон',target:'sleep'});
-  if(!kneeKnown)missing.push({name:'состояние колена',target:'pain'});
-  if(!stepsKnown)missing.push({name:'шаги',target:'steps'});
-  if(!foodKnown)missing.push({name:'питание',target:'food'});
+  if(enabled('sleep')&&!sleepKnown)missing.push({name:'сон',target:'sleep'});
+  if(enabled('knee')&&!kneeKnown)missing.push({name:'состояние колена',target:'pain'});
+  if(enabled('steps')&&!stepsKnown)missing.push({name:'шаги',target:'steps'});
+  if(enabled('food')&&!foodKnown)missing.push({name:'питание',target:'food'});
+  if(enabled('weight')&&!valid(day.weight,1,1000))missing.push({name:'вес',target:'weight'});
   if(missing.length) {
-    add('missing','info',cards.length?'Дополни картину дня':'Начни с записей за день','Не записаны: '+missing.map(x=>x.name).join(', ')+'.','Без этих записей советы будут неполными. Отсутствие отметки не означает, что симптомов нет или еды было недостаточно.',missing[0].target);
+    add('missing','info',cards.length?'Дополни картину дня':'Начни с записей за день','Не записаны: '+missing.map(x=>x.name).join(', ')+'.','Без этих записей советы будут неполными. Пропущенные значения не считаются нулевыми.',missing[0].target);
   }
+  if(!cards.length)add('diary','info','Дневник — в твоём ритме','Записи за выбранный день сохранены.','Продолжай отмечать выбранные показатели. Набор разделов можно изменить в профиле.','profile');
   return cards;
 }
 // Recommendation rendering. Text is inserted as textContent, never interpreted as HTML.
@@ -334,9 +453,9 @@ function renderRecommendations() {
   $('recommendationsDate').textContent=new Date($('date').value+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' · по записям дневника';
   for(const card of cards) {
     const article=el('article','');article.className='recommendation '+card.tone;
-    const heading=el('h3',card.title),reason=el('p',card.reason),text=el('p',card.text),action=el('button',({sleep:'Записать сон',pain:'Записать самочувствие',steps:'Записать шаги',weight:'Посмотреть вес',food:'Открыть питание',training:'Открыть спорт'})[card.target]);
+    const heading=el('h3',card.title),reason=el('p',card.reason),text=el('p',card.text),action=el('button',({sleep:'Записать сон',pain:'Записать самочувствие',steps:'Записать шаги',weight:'Посмотреть вес',food:'Открыть питание',training:'Открыть спорт',profile:'Открыть профиль'})[card.target]);
     reason.className='recommendation-reason';action.className='recommendation-action';
-    action.onclick=()=>{if(card.target==='food')tab('food');else if(card.target==='training')tab('training');else openMetric(card.target)};
+    action.onclick=()=>{if(['food','training','profile'].includes(card.target))tab(card.target);else openMetric(card.target)};
     article.append(heading,reason,text,action);box.append(article);
   }
   // A partial food diary is not evidence of a nutritional deficit.
@@ -345,6 +464,140 @@ function renderRecommendations() {
 const renderBeforeRecommendations=render;
 render=function(){renderBeforeRecommendations();renderRecommendations()};
 renderRecommendations();
+
+</script>
+<script>
+// Profile UI. Only explicit completion writes profile settings; hydration never guesses a goal.
+let setupStep=1,setupDraft=null,setupEstimateSignature=null,setupQueued=false;
+const setupNumber=id=>$(id).value.trim()===''?null:Number($(id).value);
+function draftFromForm(){
+  return {...setupDraft,goal:document.querySelector('input[name=setupGoal]:checked')?.value||'',startWeight:setupNumber('setupWeight'),targetWeight:setupNumber('setupTarget'),musclePriority:$('setupMuscle').checked,nutritionMode:$('setupNutrition').value,calorieGoal:setupNumber('setupCalories'),proteinGoal:setupNumber('setupProtein'),age:setupNumber('setupAge'),height:setupNumber('setupHeight'),sex:$('setupSex').value,activity:$('setupActivity').value,autoEligible:$('setupEligible').checked,restrictions:$('setupRestrictions').checked,tracking:Object.fromEntries([...document.querySelectorAll('[data-setup-track]')].map(x=>[x.dataset.setupTrack,x.checked]))};
+}
+function estimateSignature(p){return JSON.stringify([p.goal,p.startWeight,p.musclePriority,p.age,p.height,p.sex,p.activity,p.autoEligible])}
+function setupVisibility(){
+  const p=draftFromForm(),diary=p.goal==='diary';
+  $('setupWeightFields').hidden=diary||!p.goal;
+  $('setupTargetWrap').hidden=!['lose','gain'].includes(p.goal);
+  $('setupMuscleWrap').hidden=p.goal!=='gain';
+  $('setupDiaryNote').hidden=!diary;$('setupNutritionOptions').hidden=diary;
+  $('setupAutoFields').hidden=p.nutritionMode!=='auto';
+  $('setupManualFields').hidden=p.nutritionMode==='none';
+  for(let x of document.querySelectorAll('[data-setup-track=weight]')){x.disabled=!diary&&!!p.goal;if(x.disabled)x.checked=true}
+  if(p.nutritionMode==='auto'&&setupEstimateSignature!==estimateSignature(p)){$('setupEstimate').textContent='Заполни данные и рассчитай предварительный ориентир.'}
+}
+function showSetupStep(n){
+  setupStep=n;for(let i=1;i<=3;i++)$('setupStep'+i).hidden=i!==n;
+  $('setupStepLabel').textContent='Шаг '+n+' из 3';$('setupBack').hidden=n===1;
+  $('setupNext').textContent=n===3?'Сохранить и начать':'Далее';$('setupError').textContent='';setupVisibility();
+  $('setupDialog').scrollTop=0;$('setupTitle').focus();
+}
+function openProfileSetup(){
+  if(!storageReady||$('setupDialog').open)return;
+  setupDraft=initialProfileDraft(state,today());setupEstimateSignature=null;
+  for(let x of document.querySelectorAll('[name=setupGoal]'))x.checked=x.value===setupDraft.goal;
+  for(let [id,key] of [['setupWeight','startWeight'],['setupTarget','targetWeight'],['setupCalories','calorieGoal'],['setupProtein','proteinGoal'],['setupAge','age'],['setupHeight','height'],['setupSex','sex'],['setupActivity','activity']])$(id).value=setupDraft[key]??'';
+  $('setupNutrition').value=setupDraft.nutritionMode;
+  $('setupMuscle').checked=!!setupDraft.musclePriority;$('setupEligible').checked=!!setupDraft.autoEligible;$('setupRestrictions').checked=!!setupDraft.restrictions;
+  document.querySelectorAll('[data-setup-track]').forEach(x=>x.checked=!!setupDraft.tracking[x.dataset.setupTrack]);
+  const old=getUserProfile(state);$('setupCancel').hidden=!old;$('setupWeightLabel').textContent=old?'Вес в начале цели, кг':'Текущий вес, кг';
+  $('setupWelcome').textContent=old?'Изменения применятся к оформлению и советам. Записи дневника сохранятся.':Object.values(state.days||{}).some(d=>d.foods?.length||Object.keys(d).some(k=>k!=='foods'))?'Твой дневник сохранён. Выбери личную цель и показатели — существующие записи останутся на месте.':'Выбери цель и то, что хочешь отслеживать. Все настройки можно изменить позже.';
+  $('setupEstimate').textContent='';showSetupStep(1);openSheet('setupDialog');
+}
+function queueProfileSetup(){
+  if(!storageReady||getUserProfile(state)||setupQueued||$('setupDialog').open)return;
+  setupQueued=true;queueMicrotask(()=>{setupQueued=false;if(!getUserProfile(state))openProfileSetup()});
+}
+$('setupTitle').tabIndex=-1;
+$('setupDialog').addEventListener('cancel',e=>{if(!getUserProfile(state))e.preventDefault()});
+$('setupDialog').addEventListener('close',()=>{if(storageReady&&!getUserProfile(state))queueProfileSetup()});
+$('setupCancel').onclick=()=>closeSheet('setupDialog');
+$('editProfile').onclick=openProfileSetup;
+$('setupBack').onclick=()=>showSetupStep(setupStep-1);
+document.querySelectorAll('#setupDialog input,#setupDialog select').forEach(x=>x.addEventListener('change',setupVisibility));
+$('setupCalculate').onclick=()=>{
+  try{const p=draftFromForm(),result=estimateNutrition(p);$('setupCalories').value=result.calories;$('setupProtein').value=result.protein??'';setupDraft.estimate=result;setupEstimateSignature=estimateSignature(p);$('setupEstimate').textContent='Предварительно: '+formatNumber(result.calories)+' ккал'+(result.protein?' · белок '+result.protein+' г':'')+'. Можно отредактировать ниже.';$('setupError').textContent=''}
+  catch(e){$('setupError').textContent=e.message;setupEstimateSignature=null}
+};
+$('setupNext').onclick=()=>{
+  const p=draftFromForm(),stage=setupStep===1?'goal':setupStep===2?'nutrition':'tracking',errors=validateProfileDraft(p,stage);
+  if(p.goal!=='diary'&&p.nutritionMode==='auto'&&setupStep>=2&&setupEstimateSignature!==estimateSignature(p))errors.unshift('Нажми «Рассчитать ориентир» после изменения данных.');
+  if(errors.length){$('setupError').textContent=errors[0];return}
+  if(setupStep<3){showSetupStep(setupStep+1);return}
+  try{const profile=completeProfile(p,getUserProfile(state),today());installProfileSettings(state,profile,today());save();closeSheet('setupDialog');tab('dashboard');render()}
+  catch(e){$('setupError').textContent=e.message}
+};
+function renderProfileNutrition(){
+  const p=getUserProfile(state),target=profileTargets(state),t=totals(day()),n=Math.round(t[0]),g=target.calories;
+  const summary=el('div','');summary.className='summary-line';summary.append(el('strong',formatNumber(n)),el('small',g?'из '+formatNumber(g)+' ккал':'ккал записано'));$('summary').replaceChildren(summary);
+  if(g){let row=el('div','');row.className='summary-progress';let progress=el('progress','');progress.max=g;progress.value=n;progress.setAttribute('aria-label','Калории относительно личного ориентира');row.append(progress,el('span',Math.round(n/g*100)+' %'));$('summary').append(row)}
+  const top=$('nutritionTop');top.replaceChildren();
+  const row=el('div','');row.className='nutrow';let ring=el('div','');ring.className='ring';ring.style.setProperty('--pct',g?Math.min(100,n/g*100)+'%':'0%');
+  let center=el('div','');center.append(el('strong',formatNumber(n)),el('small','ккал'));ring.append(center);row.append(ring);
+  let description=el('div','');description.append(el('small',g?'Личный ориентир':'Режим записей'),el('h2',g?formatNumber(g)+' ккал':'Без нормы'));
+  if(g){description.append(el('small',n>g?'Выше ориентира':'Осталось'));let rest=el('h2',formatNumber(Math.abs(g-n))+' ккал');rest.className=n>g?'':'green';description.append(rest)}
+  else description.append(el('small','Без оценки выполнения'));
+  row.append(description);top.append(row);
+  let macros=el('div','');macros.className='macros';['Белки','Жиры','Углеводы'].forEach((name,i)=>{let item=el('div','');item.append(el('small',name),el('b',Math.round(t[i+1])+' г'));if(i===0&&target.protein){let bar=el('progress','');bar.max=target.protein;bar.value=t[1];bar.setAttribute('aria-label','Белок относительно личного ориентира');item.append(bar,el('small','из '+target.protein+' г'))}macros.append(item)});top.append(macros);
+  $('advice').hidden=!g||!day().foods.length||!p?.tracking.food;
+  $('advice').textContent=p?.goal==='gain'?'Ориентир выбран для набора массы. По одному дню нельзя оценить результат; смотри на динамику веса.':p?.goal==='lose'?'Ориентир выбран для снижения веса. Неполный дневник не показывает фактический дефицит питания.':'Сравнивай записи с выбранным ориентиром и устойчивой динамикой веса.';
+  const gap=target.protein?Math.max(0,Math.round(target.protein-t[1])):null;
+  $('dailyTip').hidden=gap==null||!day().foods.length||!p?.tracking.food;
+  $('dailyTip').textContent=gap==null?'':gap?'По записям до выбранного ориентира белка: '+gap+' г. Варианты части рациона: 200 г творога 5% — около 34 г белка; 150 г готовой куриной грудки — около 47 г. Учитывай уже съеденное и данные упаковки.':'По записям выбранный ориентир белка достигнут.';
+  $('goal').value=g??'';$('quickProtein').value=target.protein??'';$('quickNutrition').hidden=!p||p.goal==='diary'||p.nutritionMode==='none';
+}
+function renderProfileWeight(){
+  const p=getUserProfile(state),keys=Object.keys(state.days).filter(k=>k<=$('date').value&&profileNumber(state.days[k]?.weight,1,1000)).sort(),key=keys.at(-1);
+  const baseline=!key&&p&&p.startDate<=$('date').value&&profileNumber(p.startWeight,1,1000),weight=key?state.days[key].weight:baseline?p.startWeight:null,progress=weightGoalProgress(p,weight);
+  $('currentWeight').textContent=weight==null?'—':weight.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+  $('weightProgress').hidden=!progress;
+  const weightText=x=>x.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
+  if(progress){$('weightProgress').max=100;$('weightProgress').value=progress.percent;$('weightHint').textContent='Цель: '+weightText(p.targetWeight)+' кг · '+(progress.reached?'цель достигнута':'осталось '+weightText(progress.remaining)+' кг')}
+  else $('weightHint').textContent=p?.goal==='maintain'?'Поддержание · исходный вес '+weightText(p.startWeight)+' кг':key?key:baseline?'Вес при настройке профиля':'Нет записей';
+  $('trend').textContent=p?.goal==='diary'?'Сравнивай замеры в похожих условиях. Дневник показывает записи без оценки цели.':p?'Цель: '+PROFILE_GOALS[p.goal]+'. Оценивай средние значения за несколько дней; приложение не меняет питание автоматически.':'Настрой личную цель в профиле.';
+}
+function applyProfileTracking(){
+  const p=getUserProfile(state);if(!p)return;
+  const enabled=k=>p.tracking[k]===true,show=(node,yes)=>{if(node)node.hidden=!yes};
+  for(let [id,k] of [['summary','food'],['currentWeight','weight'],['dashSteps','steps'],['trainingDash','training'],['kneeDash','knee'],['dashSleep','sleep']])show($(id).closest('.metric-card'),enabled(k));
+  show($('dashboardAddFood'),enabled('food'));show($('recoveryHeading'),enabled('sleep'));
+  show($('calChart'),enabled('food'));show($('stepChart'),enabled('steps'));show($('chart').closest('.chartbox'),enabled('weight'));show($('trend'),enabled('weight'));
+  show($('photos').closest('details'),enabled('measurements'));
+  for(let [id,k] of [['weight','weight'],['waist','measurements'],['steps','steps'],['floors','steps'],['sleep','sleep'],['arm','measurements'],['chest','measurements'],['shoulders','measurements']])show($(id).parentElement,enabled(k));
+  show($('kneeFields'),enabled('knee'));
+  show($('weight').closest('.card'),enabled('weight')||enabled('steps')||enabled('measurements'));
+  show($('sleep').closest('.card'),enabled('sleep')||enabled('measurements')||enabled('knee'));
+  show($('xml').closest('details'),enabled('steps'));
+  show($('trainingKnee').closest('button'),enabled('knee'));
+  show($('trainingRecovery'),enabled('sleep'));
+  show($('trainingRecoveryHeading'),enabled('knee')||enabled('sleep'));
+  document.querySelectorAll('[data-restricted]').forEach(x=>show(x,p.restrictions));
+  document.querySelectorAll('[data-knee-info]').forEach(x=>show(x,enabled('knee')));
+  const buttons=[...document.querySelectorAll('#bottom button')];buttons.forEach(b=>show(b,b.dataset.tab==='food'?enabled('food'):b.dataset.tab==='training'?enabled('training'):true));
+  $('bottom').style.gridTemplateColumns='repeat('+buttons.filter(b=>!b.hidden).length+',minmax(0,1fr))';
+}
+function renderPersonalProfile(){
+  const p=getUserProfile(state);renderProfileNutrition();renderProfileWeight();applyProfileTracking();
+  $('personalProfileSummary').textContent=p?PROFILE_GOALS[p.goal]+(p.musclePriority?' · приоритет — мышцы':'')+(p.targetWeight?' · '+p.startWeight+' → '+p.targetWeight+' кг':'')+(p.goal==='diary'||p.nutritionMode==='none'?' · без норм питания':' · '+p.calorieGoal+' ккал'):'Личная цель ещё не настроена.';
+}
+const renderBeforeProfile=render;
+render=function(){renderBeforeProfile();renderPersonalProfile();queueProfileSetup()};
+const tabBeforeProfile=tab;
+tab=function(t){const p=getUserProfile(state);if(p&&(t==='food'&&!p.tracking.food||t==='training'&&!p.tracking.training))t='dashboard';tabBeforeProfile(t);applyProfileTracking()};
+function updateQuickNutrition(){
+  const p=getUserProfile(state);if(!p||p.goal==='diary'||p.nutritionMode==='none')return;
+  const draft={...p,nutritionMode:'manual',calorieGoal:setupNumber('goal'),proteinGoal:setupNumber('quickProtein')},errors=validateProfileDraft(draft,'nutrition');
+  if(errors.length){$('quickNutritionError').textContent=errors[0];return}
+  state.profile=completeProfile(draft,p,today());state.goal=state.profile.calorieGoal;$('quickNutritionError').textContent='Ориентиры сохранены.';render();
+}
+$('goal').onchange=updateQuickNutrition;$('quickProtein').onchange=updateQuickNutrition;
+$('report').onclick=()=>{
+  const p=getUserProfile(state),target=profileTargets(state),lines=['Отчёт «Моё здоровье»','Цель: '+(p?PROFILE_GOALS[p.goal]:'не настроена')];
+  if(target.calories)lines.push('Ориентир калорий: '+target.calories);if(target.protein)lines.push('Ориентир белка: '+target.protein+' г');
+  Object.keys(state.days).sort().slice(-30).forEach(k=>{const d=state.days[k],t=totals(d);lines.push(k+': вес '+(d.weight??'—')+', ккал '+Math.round(t[0])+', БЖУ '+t.slice(1).map(Math.round).join('/')+', шаги '+(d.steps??'—')+', сон '+(d.sleep??'—')+', боль '+(d.pain??'—')+', отёк '+(d.swelling?'да':'не отмечен')+', нестабильность '+(d.unstable?'да':'не отмечена')+', силовых записей '+(d.lifts?.length||0)+', ходьба '+(d.walks?.length||0))});
+  const a=el('a','');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='health-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+document.addEventListener('health:storage-ready',queueProfileSetup);
+renderPersonalProfile();queueProfileSetup();
 
 </script>
 </body></html>

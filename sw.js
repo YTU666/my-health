@@ -1,5 +1,5 @@
 // Only the application shell is cached; diary data stays in its existing browser stores.
-const C = 'my-health-v4-1';
+const C = 'my-health-v4-2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, self.registration.scope).href));
 const INDEX = new URL('./index.html', self.registration.scope).href;
